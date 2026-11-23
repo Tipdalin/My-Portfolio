@@ -1,0 +1,120 @@
+import type { TimelineEntry } from "@/types/content";
+
+/**
+ * Real education, training, and milestones (from CV).
+ * Entries render newest-first in the order listed here.
+ */
+export const timeline: TimelineEntry[] = [
+  {
+    id: "kshrd-advanced",
+    kind: "education",
+    period: { en: "2026 — Present", ko: "2026 — 현재" },
+    title: {
+      en: "Advanced Course — DevOps & AI",
+      ko: "심화 과정 — DevOps & AI",
+    },
+    org: {
+      en: "Korea Software HRD Center (KSHRD)",
+      ko: "한국소프트웨어 HRD 센터 (KSHRD)",
+    },
+    description: {
+      en: "Advanced track following the basic course, focused on DevOps practice — containerization, Kubernetes, and CI/CD pipelines — and AI engineering with locally hosted LLMs (running and serving open models on your own machine).",
+      ko: "기본 과정에 이어지는 심화 트랙으로, 컨테이너화·쿠버네티스·CI/CD 파이프라인 등 DevOps 실무와 로컬 LLM(오픈 모델을 직접 구동·서빙)을 활용한 AI 엔지니어링에 집중합니다.",
+    },
+    tech: ["Docker", "Kubernetes", "CI/CD", "Local LLMs"],
+  },
+  {
+    id: "kshrd-basic",
+    kind: "education",
+    period: { en: "Feb — Jul 2026", ko: "2026년 2월 — 7월" },
+    title: {
+      en: "Basic Course — Full-Stack Development (810 hours)",
+      ko: "기본 과정 — 풀스택 개발 (810시간)",
+    },
+    org: {
+      en: "Korea Software HRD Center (KSHRD)",
+      ko: "한국소프트웨어 HRD 센터 (KSHRD)",
+    },
+    description: {
+      en: "Intensive 810-hour program (7.5 hours a day, Mon–Fri): Java (J2SE, J2EE with Maven & MVC), web development (HTML, CSS, JavaScript, Tailwind CSS, Next.js), Spring (Spring Boot, MyBatis, RESTful services, Spring Security, JWT, Thymeleaf), data modeling with PostgreSQL, plus Linux, Docker, Git/GitHub, UI/UX, and AI coding tools.",
+      ko: "810시간 집중 과정(주 5일, 하루 7.5시간): Java(J2SE, Maven·MVC 기반 J2EE), 웹 개발(HTML, CSS, JavaScript, Tailwind CSS, Next.js), Spring(Spring Boot, MyBatis, RESTful 서비스, Spring Security, JWT, Thymeleaf), PostgreSQL 데이터 모델링, 그리고 Linux, Docker, Git/GitHub, UI/UX, AI 코딩 도구까지 다뤘습니다.",
+    },
+    tech: ["Java", "Spring Boot", "Next.js", "PostgreSQL", "Docker"],
+  },
+  {
+    id: "cadt-degree",
+    kind: "education",
+    period: { en: "2022 — 2026", ko: "2022 — 2026" },
+    title: {
+      en: "BSc in Computer Science",
+      ko: "컴퓨터 과학 학사",
+    },
+    org: {
+      en: "Cambodia Academy of Digital Technology",
+      ko: "캄보디아 디지털 기술 아카데미",
+    },
+    description: {
+      en: "Bachelor's degree covering programming foundations, data structures, databases, networking, and software engineering.",
+      ko: "프로그래밍 기초, 자료구조, 데이터베이스, 네트워킹, 소프트웨어 공학을 다룬 학사 과정입니다.",
+    },
+  },
+  {
+    id: "robocon-2024",
+    kind: "milestone",
+    period: { en: "2024 — 2025", ko: "2024 — 2025" },
+    title: {
+      en: "Volunteer Organizer — ROBOCON Cambodia 2024",
+      ko: "자원봉사 운영진 — ROBOCON 캄보디아 2024",
+    },
+    org: { en: "ROBOCON Cambodia", ko: "ROBOCON 캄보디아" },
+    description: {
+      en: "Helped organize Cambodia's national robotics contest — coordinating logistics and supporting participating teams on event days.",
+      ko: "캄보디아 전국 로봇 경진대회 운영을 도우며, 행사 당일 물류 조율과 참가 팀 지원을 담당했습니다.",
+    },
+  },
+  {
+    id: "futurebit-uiux",
+    kind: "education",
+    period: { en: "2024 — 2025", ko: "2024 — 2025" },
+    title: {
+      en: "UX/UI Design Short Course",
+      ko: "UX/UI 디자인 단기 과정",
+    },
+    org: { en: "Future Bit", ko: "Future Bit" },
+    description: {
+      en: "Short course on user experience and interface design — the foundation behind my love of clean, accessible frontends.",
+      ko: "사용자 경험과 인터페이스 디자인 단기 과정 — 깔끔하고 접근성 높은 프런트엔드를 좋아하게 된 바탕입니다.",
+    },
+  },
+  {
+    id: "etec-2022",
+    kind: "education",
+    period: { en: "2022 — 2023", ko: "2022 — 2023" },
+    title: {
+      en: "Training Program",
+      ko: "교육 과정",
+    },
+    org: { en: "ETEC Training Center", ko: "ETEC 트레이닝 센터" },
+    description: {
+      en: "Supplementary training completed alongside the first year of my degree.",
+      ko: "학사 1학년과 병행하여 수료한 보충 교육 과정입니다.",
+    },
+  },
+  {
+    id: "highschool-2021",
+    kind: "education",
+    period: { en: "2021 — 2022", ko: "2021 — 2022" },
+    title: {
+      en: "High School Certificate",
+      ko: "고등학교 졸업",
+    },
+    org: {
+      en: "Sereypheap High School, Kandal Province",
+      ko: "깐달주 세레이피업 고등학교",
+    },
+    description: {
+      en: "Graduated high school in Kandal Province before starting my computer science journey.",
+      ko: "컴퓨터 과학 여정을 시작하기 전, 깐달주에서 고등학교를 졸업했습니다.",
+    },
+  },
+];

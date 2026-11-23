@@ -1,26 +1,669 @@
 @import "tailwindcss";
 
+/* Dark-mode variant driven by the data-theme attribute (dark is the default theme). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------------------------------------------------------------------------
+   Design tokens — raw values per theme.
+   Dark is the default (set on :root); light overrides via [data-theme="light"].
+--------------------------------------------------------------------------- */
+/*
+ * Brand color: #7C3AED (digital lavender / violet) — the ONLY accent hue,
+ * with a soft orchid-pink tint as the far end of subtle gradients.
+ * Backgrounds and text are strictly neutral (charcoal / white / gray);
+ * lavender appears sparingly: accents, buttons, glows. Dark-theme accent TEXT
+ * uses a readable tint (#a78bfa); buttons use the deep brand pair with white
+ * text in both themes.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand: #7c3aed;
+  --brand-2: #6d28d9;
+  --bg: #0a0a0b;
+  --bg-2: #131316;
+  --surface: rgba(255, 255, 255, 0.045);
+  --surface-2: rgba(255, 255, 255, 0.09);
+  --fg: #f4f4f5;
+  --muted: #a1a1aa;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.18);
+  --accent: #a78bfa;
+  --accent-2: #f0abfc;
+  --accent-fg: #ffffff;
+  --glow: rgba(167, 139, 250, 0.13);
+  --shadow-glass-val: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --orb-opacity: 0.5;
 }
 
+[data-theme="light"] {
+  --brand: #7c3aed;
+  --brand-2: #6d28d9;
+  --bg: #fafafa;
+  --bg-2: #ffffff;
+  --surface: rgba(255, 255, 255, 0.62);
+  --surface-2: rgba(255, 255, 255, 0.85);
+  --fg: #18181b;
+  --muted: #52525b;
+  --line: rgba(24, 24, 27, 0.1);
+  --line-strong: rgba(24, 24, 27, 0.2);
+  --accent: #6d28d9;
+  --accent-2: #a21caf;
+  --accent-fg: #ffffff;
+  --glow: rgba(124, 58, 237, 0.09);
+  --shadow-glass-val: 0 8px 28px rgba(24, 24, 27, 0.08);
+  --orb-opacity: 0.3;
+}
+
+/* Expose tokens to Tailwind utilities (bg-background, text-muted, border-line, …). */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-background: var(--bg);
+  --color-background-2: var(--bg-2);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-fg: var(--accent-fg);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --font-sans: var(--font-inter), var(--font-noto-kr), ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    var(--font-space-grotesk), var(--font-noto-kr), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-glass: var(--shadow-glass-val);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 11s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-14px);
+    }
   }
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+}
+
+::selection {
+  background: var(--brand);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Subtle themed scrollbar */
+@media (min-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--line-strong);
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--muted);
+  }
+}
+
+@layer components {
+  /* Frosted glass surface — the core visual primitive of the site. */
+  .glass {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--shadow-glass-val);
+  }
+
+  .glass-strong {
+    border: 1px solid var(--line-strong);
+    background: var(--surface-2);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-glass-val);
+  }
+
+  /* Gradient accent text with a slow, subtle shimmer */
+  .text-gradient {
+    background: linear-gradient(100deg, var(--accent), var(--accent-2), var(--accent));
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-shift 9s ease-in-out infinite;
+  }
+
+  /* Animated underline for inline links */
+  .link-underline {
+    background-image: linear-gradient(100deg, var(--accent), var(--accent-2));
+    background-size: 0% 2px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s ease;
+  }
+  .link-underline:hover,
+  .link-underline:focus-visible {
+    background-size: 100% 2px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Ambient background orbs — pre-blurred radial gradients (no filter: blur, so
+   they stay cheap), animated with transform only.
+--------------------------------------------------------------------------- */
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  opacity: var(--orb-opacity);
+  pointer-events: none;
+}
+
+.orb-1 {
+  width: 44rem;
+  height: 44rem;
+  top: -14rem;
+  left: -12rem;
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.22) 0%, transparent 62%);
+  animation: drift-1 38s ease-in-out infinite alternate;
+}
+
+/* Neutral soft-light orb — keeps the page from reading as all-red. */
+.orb-2 {
+  width: 38rem;
+  height: 38rem;
+  top: 30%;
+  right: -16rem;
+  background: radial-gradient(circle, rgba(244, 244, 245, 0.06) 0%, transparent 62%);
+  animation: drift-2 46s ease-in-out infinite alternate;
+}
+
+.orb-3 {
+  width: 34rem;
+  height: 34rem;
+  bottom: -12rem;
+  left: 22%;
+  background: radial-gradient(circle, rgba(240, 171, 252, 0.09) 0%, transparent 62%);
+  animation: drift-3 52s ease-in-out infinite alternate;
+}
+
+/* Soft indigo-violet counterweight, lower mid-page */
+.orb-4 {
+  width: 30rem;
+  height: 30rem;
+  top: 55%;
+  left: -12rem;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 62%);
+  animation: drift-2 58s ease-in-out infinite alternate-reverse;
+}
+
+/* ---------------------------------------------------------------------------
+   Auto-scrolling skill marquee — transform-only, pauses on hover.
+   The track holds two identical groups; sliding -50% loops seamlessly.
+--------------------------------------------------------------------------- */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-left var(--marquee-duration, 34s) linear infinite;
+}
+
+.marquee-track.marquee-reverse {
+  animation-name: marquee-right;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: var(--marquee-gap, 0.75rem);
+  padding-right: var(--marquee-gap, 0.75rem);
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Reduced motion: no auto-scroll — show one static, wrapped set instead. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .marquee-track {
+    animation: none;
+    width: auto;
+  }
+  .marquee-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+  .marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* Slow-rotating aurora sweep — one huge composited conic gradient. */
+.aurora {
+  position: absolute;
+  top: -55vmax;
+  left: 50%;
+  width: 150vmax;
+  height: 150vmax;
+  margin-left: -75vmax;
+  border-radius: 9999px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(124, 58, 237, 0.07) 55deg,
+    transparent 120deg,
+    rgba(240, 171, 252, 0.045) 195deg,
+    transparent 255deg,
+    rgba(99, 102, 241, 0.06) 310deg,
+    transparent 360deg
+  );
+  animation: aurora-spin 95s linear infinite;
+}
+
+[data-theme="light"] .aurora {
+  opacity: 0.55;
+}
+
+@keyframes aurora-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Shooting stars — thin accent streaks that fly diagonally, then rest. */
+.shooting-star {
+  position: absolute;
+  width: 110px;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0;
+  transform: rotate(-35deg) translateX(0);
+  animation-name: shoot;
+  animation-timing-function: ease-in;
+  animation-iteration-count: infinite;
+}
+
+@keyframes shoot {
+  0% {
+    opacity: 0;
+    transform: rotate(-35deg) translateX(0);
+  }
+  1.5% {
+    opacity: 0.75;
+  }
+  7% {
+    opacity: 0;
+    transform: rotate(-35deg) translateX(-58vmin);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-35deg) translateX(-58vmin);
+  }
+}
+
+/* Celestial layer: crescent moon + twinkling star sparkles. */
+.celestial {
+  position: absolute;
+  inset: 0;
+}
+
+[data-theme="light"] .celestial {
+  opacity: 0.22;
+}
+
+.moon {
+  animation: moon-float 14s ease-in-out infinite;
+  filter: drop-shadow(0 0 18px rgba(167, 139, 250, 0.35));
+}
+
+@keyframes moon-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-3deg);
+  }
+}
+
+/* Taurus constellation: lines draw in once on load (pathLength trick), stars
+   twinkle forever, Aldebaran glows, and the whole figure drifts gently. */
+.constellation {
+  animation: constellation-float 18s ease-in-out infinite;
+}
+
+.constellation-line {
+  stroke: currentColor;
+  stroke-width: 0.8;
+  opacity: 0.4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: constellation-draw 1.3s ease-out forwards;
+}
+
+@keyframes constellation-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.constellation-star {
+  fill: currentColor;
+  animation: constellation-twinkle 4.2s ease-in-out infinite;
+}
+
+.constellation-bright {
+  fill: var(--accent-2);
+  filter: drop-shadow(0 0 6px var(--glow));
+}
+
+@keyframes constellation-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.constellation-label {
+  fill: currentColor;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  opacity: 0;
+  animation: constellation-label-in 1.2s ease-out 3.4s forwards;
+}
+
+@keyframes constellation-label-in {
+  to {
+    opacity: 0.5;
+  }
+}
+
+@keyframes constellation-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.star-sparkle {
+  position: absolute;
+  opacity: 0.2;
+  animation-name: sparkle-twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes sparkle-twinkle {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: scale(0.7) rotate(0deg);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1) rotate(18deg);
+  }
+}
+
+/* Snowfall: the outer span falls, a middle span sways side to side, and the
+   inner dot/crystal may spin — transform/opacity only. Negative animation
+   delays start every flake mid-fall, so the sky is alive on first paint. */
+.snow-layer {
+  position: absolute;
+  inset: 0;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+[data-theme="light"] .snow-layer {
+  color: rgba(109, 40, 217, 0.5);
+}
+
+.snowflake {
+  position: absolute;
+  top: -8vh;
+  animation: snow-fall var(--fall-duration, 15s) linear infinite;
+  animation-delay: var(--fall-delay, 0s);
+}
+
+.snow-sway {
+  display: block;
+  animation: snow-sway var(--sway-duration, 3.5s) ease-in-out infinite;
+}
+
+.snow-dot {
+  display: block;
+  border-radius: 9999px;
+  background: currentColor;
+  box-shadow: 0 0 6px rgba(167, 139, 250, 0.45);
+  opacity: var(--flake-opacity, 0.8);
+}
+
+.snow-crystal {
+  display: block;
+  opacity: var(--flake-opacity, 0.7);
+  animation: snow-spin var(--spin-duration, 10s) linear infinite;
+  filter: drop-shadow(0 0 5px rgba(167, 139, 250, 0.5));
+}
+
+@keyframes snow-fall {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(var(--drift, 0rem), 116vh, 0);
+  }
+}
+
+@keyframes snow-sway {
+  0%,
+  100% {
+    transform: translateX(-0.4rem);
+  }
+  50% {
+    transform: translateX(0.4rem);
+  }
+}
+
+@keyframes snow-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Stardust cursor trail sparks: positioned and animated from JS (WAAPI),
+   invisible until recycled by a pointer move. */
+.cursor-spark {
+  position: absolute;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.cursor-spark-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: currentColor;
+  box-shadow: 0 0 8px var(--glow);
+}
+
+/* Autumn leaves share the fall/sway machinery; the leaf itself tumbles back
+   and forth instead of spinning like a snow crystal. */
+.leaf {
+  display: block;
+  opacity: var(--flake-opacity, 0.75);
+  animation: leaf-tumble var(--spin-duration, 6s) ease-in-out infinite alternate;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.18));
+}
+
+[data-theme="light"] .leaf {
+  opacity: calc(var(--flake-opacity, 0.75) * 0.8);
+}
+
+@keyframes leaf-tumble {
+  from {
+    transform: rotate(-45deg);
+  }
+  to {
+    transform: rotate(50deg);
+  }
+}
+
+/* Floating particle dust — opacity/transform only */
+.particle {
+  position: absolute;
+  border-radius: 9999px;
+  background: var(--accent);
+  opacity: 0;
+  animation-name: twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(0.8);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateY(-18px) scale(1);
+  }
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes drift-1 {
+  to {
+    transform: translate3d(10rem, 7rem, 0) scale(1.12);
+  }
+}
+@keyframes drift-2 {
+  to {
+    transform: translate3d(-8rem, -9rem, 0) scale(1.08);
+  }
+}
+@keyframes drift-3 {
+  to {
+    transform: translate3d(7rem, -6rem, 0) scale(1.15);
+  }
+}
+
+/* Simplify on small screens; disable for reduced motion. */
+@media (max-width: 640px) {
+  .orb {
+    opacity: calc(var(--orb-opacity) * 0.7);
+  }
+  .orb-3,
+  .orb-4 {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .orb,
+  .particle,
+  .aurora,
+  .moon,
+  .star-sparkle,
+  .constellation,
+  .constellation-star,
+  .constellation-line,
+  .constellation-label,
+  .text-gradient {
+    animation: none;
+  }
+  .particle {
+    opacity: 0.25;
+  }
+  .star-sparkle {
+    opacity: 0.35;
+  }
+  /* Show the constellation fully drawn instead of animating it in. */
+  .constellation-line {
+    stroke-dashoffset: 0;
+  }
+  .constellation-star {
+    opacity: 0.6;
+  }
+  .constellation-label {
+    opacity: 0.5;
+  }
+  .shooting-star,
+  .snow-layer {
+    display: none;
+  }
 }

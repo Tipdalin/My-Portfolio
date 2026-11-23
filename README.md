@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tip Dalin — Developer Portfolio
 
-## Getting Started
+A modern, animated personal portfolio built with **Next.js 16 (App Router)**, **TypeScript (strict)**, **Tailwind CSS 4**, and **Motion** (Framer Motion's successor). Dark/light themes, English/Korean language toggle, glassmorphism design system, and scroll-driven animations.
 
-First, run the development server:
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Other scripts:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint       # ESLint
+npm run typecheck  # TypeScript (no emit)
+npm run format     # Prettier
+npm run build      # Production build
+npm start          # Serve the production build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Customizing content
 
-## Learn More
+All portfolio content is data-driven — you should rarely need to touch components:
 
-To learn more about Next.js, take a look at the following resources:
+| File                 | What it holds                                                    |
+| -------------------- | ---------------------------------------------------------------- |
+| `data/personal.ts`   | Name, title, bio, philosophy, interests, email, social links     |
+| `data/skills.ts`     | Skill categories and technologies                                |
+| `data/projects.ts`   | Project cards (title, description, tech, category, links, image) |
+| `data/experience.ts` | Education / work / milestone timeline                            |
+| `data/journey.ts`    | Development journey cards                                        |
+| `data/ui.ts`         | UI labels and form strings (English + Korean)                    |
+| `lib/site.ts`        | **Production URL** (used by metadata, sitemap, robots)           |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Every string is bilingual: `{ en: "...", ko: "..." }`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Placeholders to replace
 
-## Deploy on Vercel
+- **`lib/site.ts`** — `siteUrl` (required before deploying; metadata/sitemap use it)
+- **`data/personal.ts`** — email, social URLs, location
+- **`public/profile.jpg`** — profile photo in About (square crop)
+- **`public/gallery/`** — real activity photos for the "Activities & Moments" strip in About; add/remove entries in `data/gallery.ts` (src, alt, caption, tag)
+- **`public/projects/`** — real project screenshots, ~16:10 works best (currently `apilens.png` and `insighthub.png`)
+- **`public/resume.pdf`** — your real resume
+- **`public/audio/jazz-sax-slow.wav`** — synthesized placeholder slow saxophone jazz loop (the navbar sound toggle plays it); replace with a licensed track and update `TRACK_SRC` in `components/layout/sound-toggle.tsx` if the filename changes
+- **`data/projects.ts`** — real projects; set `github` / `demo` URLs (while `null`, cards show an honest "links coming soon" state)
+- **`data/experience.ts`** — real education/work history (current entries are labeled samples)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Contact form
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The form validates input client-side and composes a `mailto:` draft — no email service is configured, and the UI says so honestly. To wire real delivery, POST the form data to a route handler or a service (Resend, Formspree, …) in `components/sections/contact.tsx` (`handleSubmit`).
+
+### Design tokens
+
+All colors, fonts, and shadows are CSS variables in `app/globals.css` (`:root` = dark, `[data-theme="light"]` = light), exposed to Tailwind via `@theme inline`. Change the palette in one place.
+
+## Architecture
+
+```text
+app/              layout (fonts, metadata, theme script), page, sitemap, robots
+components/
+  layout/         navbar (scroll-spy), footer, scroll progress
+  sections/       hero, about, skills, experience, projects, journey, contact
+  ui/             glass card, button, badge, section heading, social icons
+  animations/     reveal/stagger, magnetic hover, ambient background
+  providers/      theme, locale (EN/KO), MotionConfig (reduced motion)
+data/             all editable content
+hooks/            useActiveSection (IntersectionObserver)
+lib/              utils, site config
+types/            content types
+```
+
+## Accessibility & performance notes
+
+- Animations are `transform`/`opacity` only; `prefers-reduced-motion` is respected app-wide (`MotionConfig reducedMotion="user"`) and in CSS.
+- Semantic landmarks, skip link, focus-visible rings, ARIA labels on icon buttons, modal focus management.
+- Dark theme is the default; the toggle persists to `localStorage` with a no-flash inline script.
+
+## Known advisory
+
+`npm audit` reports a **moderate** `minimatch` advisory inside `@typescript-eslint` (dev-only lint tooling, not shipped to the browser). It resolves upstream when `eslint-config-next` bumps its `@typescript-eslint` majors.
