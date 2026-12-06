@@ -50,7 +50,9 @@ export function Experience() {
                       </Badge>
                       <span className="text-xs text-muted">{t(entry.period)}</span>
                     </div>
-                    <h3 className="font-display text-lg font-semibold">{t(entry.title)}</h3>
+                    <h3 className="font-display text-lg leading-tight tracking-tight uppercase">
+                      {t(entry.title)}
+                    </h3>
                     <p className="mt-0.5 text-sm text-accent">{t(entry.org)}</p>
                     <p className="mt-3 text-sm leading-relaxed text-muted">
                       {t(entry.description)}

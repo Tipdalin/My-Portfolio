@@ -48,14 +48,16 @@ export function Projects() {
               onClick={() => setFilter(f)}
               aria-pressed={filter === f}
               className={cn(
-                "relative cursor-pointer rounded-full px-5 py-2 text-sm font-medium transition-colors duration-200",
-                filter === f ? "text-white" : "glass text-muted hover:text-foreground",
+                "relative cursor-pointer border px-5 py-2 text-xs font-semibold tracking-[0.1em] uppercase transition-colors duration-200",
+                filter === f
+                  ? "border-accent text-accent-fg"
+                  : "border-line-strong text-muted hover:bg-foreground hover:text-background",
               )}
             >
               {filter === f && (
                 <motion.span
                   layoutId="project-filter"
-                  className="absolute inset-0 rounded-full bg-gradient-to-r from-brand-2 to-brand"
+                  className="absolute inset-0 bg-accent"
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
                 />
               )}
@@ -105,14 +107,14 @@ function ProjectCard({ project, onSelect }: { project: Project; onSelect: () => 
           unoptimized={project.image.endsWith(".svg")}
         />
         <span className="absolute top-3 left-3">
-          <Badge accent className="glass-strong backdrop-blur-md">
-            {t(ui.projects.filters[project.category])}
-          </Badge>
+          <Badge accent>{t(ui.projects.filters[project.category])}</Badge>
         </span>
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-display text-lg font-semibold">{project.title}</h3>
+        <h3 className="font-display text-xl leading-tight tracking-tight uppercase">
+          {project.title}
+        </h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{t(project.description)}</p>
         <ul className="mt-4 flex flex-wrap gap-1.5">
           {project.tech.slice(0, 4).map((item) => (
@@ -191,7 +193,7 @@ function ProjectModal({ project, onClose }: { project: Project | null; onClose: 
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[80] flex items-end justify-center bg-black/60 backdrop-blur-sm sm:items-center sm:p-6"
+          className="fixed inset-0 z-[80] flex items-end justify-center bg-[#17161a]/80 sm:items-center sm:p-6"
           onClick={onClose}
         >
           <motion.div
@@ -227,7 +229,10 @@ function ProjectModal({ project, onClose }: { project: Project | null; onClose: 
 
             <div className="p-6 sm:p-8">
               <div className="flex flex-wrap items-center gap-3">
-                <h3 id="project-modal-title" className="font-display text-2xl font-bold">
+                <h3
+                  id="project-modal-title"
+                  className="font-display text-3xl leading-tight tracking-tight uppercase"
+                >
                   {project.title}
                 </h3>
                 <Badge accent>{t(ui.projects.filters[project.category])}</Badge>
@@ -252,7 +257,7 @@ function ProjectModal({ project, onClose }: { project: Project | null; onClose: 
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="glass inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors hover:text-accent"
+                    className="inline-flex items-center gap-2 border border-line-strong px-5 py-2.5 text-xs font-semibold tracking-[0.1em] uppercase transition-colors hover:bg-foreground hover:text-background"
                   >
                     <GitHubIcon className="h-4 w-4" /> {t(ui.projects.code)}
                   </a>
@@ -262,7 +267,7 @@ function ProjectModal({ project, onClose }: { project: Project | null; onClose: 
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-2 to-brand px-5 py-2.5 text-sm font-semibold text-white transition-all hover:brightness-110"
+                    className="inline-flex items-center gap-2 border border-brand bg-brand px-5 py-2.5 text-xs font-semibold tracking-[0.1em] text-accent-fg uppercase transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
                   >
                     <ExternalLink className="h-4 w-4" aria-hidden /> {t(ui.projects.liveDemo)}
                   </a>

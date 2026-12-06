@@ -80,7 +80,7 @@ export function SoundToggle() {
       aria-pressed={playing}
       aria-label={playing ? t(ui.a11y.pauseMusic) : t(ui.a11y.playMusic)}
       title={playing ? t(ui.a11y.pauseMusic) : t(ui.a11y.playMusic)}
-      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-foreground"
+      className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:bg-foreground hover:text-background"
     >
       {playing ? (
         <AudioLines className="h-4 w-4 animate-pulse text-accent" aria-hidden />

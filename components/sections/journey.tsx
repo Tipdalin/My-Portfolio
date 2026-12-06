@@ -37,7 +37,9 @@ export function Journey() {
                   <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-accent/25 bg-accent/10">
                     <Icon className="h-5 w-5 text-accent" aria-hidden />
                   </span>
-                  <h3 className="font-display mb-3 text-base font-semibold">{t(card.title)}</h3>
+                  <h3 className="font-display mb-3 text-lg leading-tight tracking-tight uppercase">
+                    {t(card.title)}
+                  </h3>
                   <ul className="space-y-2.5">
                     {card.items.map((item) => (
                       <li key={item.en} className="flex items-start gap-2 text-sm text-muted">

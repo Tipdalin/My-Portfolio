@@ -6,10 +6,10 @@ import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "@/components/providers/theme-provider";
 import { SoundToggle } from "@/components/layout/sound-toggle";
 import { CommandPalette } from "@/components/ui/command-palette";
-import { useLocale } from "@/components/providers/locale-provider";
+import { nextLocale, useLocale } from "@/components/providers/locale-provider";
 import { useActiveSection } from "@/hooks/use-active-section";
-import { ui } from "@/data/ui";
-import { cn } from "@/lib/utils";
+import { langCodes, langNames, ui } from "@/data/ui";
+import { cn, formatLang } from "@/lib/utils";
 
 const SECTION_IDS = [
   "home",
@@ -41,6 +41,10 @@ export function Navbar() {
 
   const links = SECTION_IDS.map((id) => ({ id, label: t(ui.nav[id]) }));
 
+  // One button cycles English → Khmer → Korean → English, labelled with the
+  // language it switches TO.
+  const upcoming = nextLocale(locale);
+
   return (
     <header className="fixed inset-x-0 top-3 z-50 px-4 sm:top-5">
       <nav
@@ -53,7 +57,7 @@ export function Navbar() {
         {/* Logo / name */}
         <a
           href="#home"
-          className="font-display shrink-0 text-base font-bold tracking-tight sm:text-lg"
+          className="font-display shrink-0 text-base tracking-tight uppercase sm:text-lg"
         >
           <span className="text-gradient">TD</span>
           <span className="ml-1.5 hidden text-foreground lg:inline">Tip Dalin</span>
@@ -67,8 +71,8 @@ export function Navbar() {
                 href={`#${id}`}
                 aria-current={active === id ? "true" : undefined}
                 className={cn(
-                  "relative z-10 block rounded-full px-3 py-1.5 text-sm transition-colors duration-200 lg:px-3.5",
-                  active === id ? "text-foreground" : "text-muted hover:text-foreground",
+                  "relative z-10 block px-3 py-1.5 text-xs font-semibold tracking-[0.1em] uppercase transition-colors duration-200 lg:px-3.5",
+                  active === id ? "text-accent-fg" : "text-muted hover:text-accent",
                 )}
               >
                 {label}
@@ -76,7 +80,7 @@ export function Navbar() {
               {active === id && (
                 <motion.span
                   layoutId="nav-active"
-                  className="absolute inset-0 rounded-full border border-line-strong bg-surface-2"
+                  className="absolute inset-0 bg-accent"
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
                 />
               )}
@@ -90,17 +94,18 @@ export function Navbar() {
           <SoundToggle />
           <button
             type="button"
-            onClick={() => setLocale(locale === "en" ? "ko" : "en")}
-            aria-label={t(ui.a11y.switchLang)}
-            className="flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-full px-2 text-xs font-bold tracking-wide text-muted transition-colors hover:bg-surface-2 hover:text-foreground"
+            onClick={() => setLocale(upcoming)}
+            aria-label={formatLang(t(ui.a11y.switchLang), t(langNames[upcoming]))}
+            title={formatLang(t(ui.command.switchLang), t(langNames[upcoming]))}
+            className="flex h-9 min-w-9 cursor-pointer items-center justify-center rounded-full px-2 text-xs font-bold tracking-wide text-muted transition-colors hover:bg-foreground hover:text-background"
           >
-            {locale === "en" ? "KO" : "EN"}
+            {langCodes[upcoming]}
           </button>
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={t(ui.a11y.toggleTheme)}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-foreground"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:bg-foreground hover:text-background"
           >
             {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
@@ -109,7 +114,7 @@ export function Navbar() {
             onClick={() => setMenuOpen((o) => !o)}
             aria-label={menuOpen ? t(ui.a11y.closeMenu) : t(ui.a11y.openMenu)}
             aria-expanded={menuOpen}
-            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-foreground md:hidden"
+            className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:bg-foreground hover:text-background md:hidden"
           >
             {menuOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
           </button>
@@ -134,10 +139,10 @@ export function Navbar() {
                     onClick={() => setMenuOpen(false)}
                     aria-current={active === id ? "true" : undefined}
                     className={cn(
-                      "block rounded-xl px-4 py-3 text-sm font-medium transition-colors",
+                      "block px-4 py-3 text-xs font-semibold tracking-[0.1em] uppercase transition-colors",
                       active === id
-                        ? "bg-surface-2 text-foreground"
-                        : "text-muted hover:bg-surface hover:text-foreground",
+                        ? "bg-accent text-accent-fg"
+                        : "text-muted hover:bg-foreground hover:text-background",
                     )}
                   >
                     {label}

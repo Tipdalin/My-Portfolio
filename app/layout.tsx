@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Noto_Sans_KR, Space_Grotesk } from "next/font/google";
+import { Anton, Kantumruy_Pro, Newsreader, Noto_Sans_KR } from "next/font/google";
 import { Providers } from "@/components/providers/providers";
 import { AmbientBackground } from "@/components/animations/ambient-background";
 import { CursorTrail } from "@/components/animations/cursor-trail";
@@ -9,14 +9,17 @@ import { Footer } from "@/components/layout/footer";
 import { siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
+// Text face: this layout is serif-bodied, like a printed page.
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
   subsets: ["latin"],
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+// Poster face: one weight only — never ask for bold, it would be faux-bolded.
+const anton = Anton({
+  variable: "--font-anton",
+  weight: "400",
   subsets: ["latin"],
   display: "swap",
 });
@@ -24,6 +27,15 @@ const spaceGrotesk = Space_Grotesk({
 const notoSansKr = Noto_Sans_KR({
   variable: "--font-noto-kr",
   subsets: ["latin"],
+  display: "swap",
+  preload: false,
+});
+
+// Khmer script font. Not preloaded: the Khmer glyph file is only fetched once
+// Khmer text is actually rendered, so English/Korean visitors never pay for it.
+const kantumruyPro = Kantumruy_Pro({
+  variable: "--font-kantumruy",
+  subsets: ["khmer"],
   display: "swap",
   preload: false,
 });
@@ -45,7 +57,7 @@ export const metadata: Metadata = {
     siteName: "Tip Dalin Portfolio",
     type: "website",
     locale: "en_US",
-    alternateLocale: "ko_KR",
+    alternateLocale: ["ko_KR", "km_KH"],
   },
   twitter: {
     card: "summary_large_image",
@@ -58,8 +70,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0b" },
-    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#17161a" },
+    { media: "(prefers-color-scheme: light)", color: "#ece4d6" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -67,18 +79,19 @@ export const viewport: Viewport = {
 
 /**
  * Applies the stored theme before first paint to avoid a flash of the wrong
- * theme. Dark is the default; only an explicit "light" preference overrides it.
+ * theme. Light (cream paper) is the default; only an explicit "dark"
+ * preference overrides it.
  */
-const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t="dark";document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;var l=localStorage.getItem("locale");if(l==="ko"||l==="en")document.documentElement.lang=l;}catch(e){}})();`;
+const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t="light";document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t;var l=localStorage.getItem("locale");if(l==="en"||l==="ko"||l==="km")document.documentElement.lang=l;}catch(e){}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="light"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${inter.variable} ${spaceGrotesk.variable} ${notoSansKr.variable} antialiased`}
+      className={`${newsreader.variable} ${anton.variable} ${notoSansKr.variable} ${kantumruyPro.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

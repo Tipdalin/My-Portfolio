@@ -67,9 +67,9 @@ export function Contact() {
 
   const inputClasses = (hasError: boolean) =>
     cn(
-      "w-full rounded-xl border bg-surface px-4 py-3 text-sm text-foreground placeholder:text-muted/70",
-      "backdrop-blur-md transition-colors duration-200 focus:border-accent/60 focus:outline-none",
-      hasError ? "border-red-400/60" : "border-line",
+      "w-full border bg-background-2 px-4 py-3 text-sm text-foreground placeholder:text-muted",
+      "transition-colors duration-200 focus:border-accent focus:outline-none",
+      hasError ? "border-accent" : "border-line-strong",
     );
 
   return (
@@ -107,7 +107,7 @@ export function Contact() {
           {/* Form */}
           <Reveal delay={0.15}>
             <GlassCard interactive={false} className="p-6 sm:p-8">
-              <div className="mb-6 flex items-start gap-2.5 rounded-xl border border-accent/25 bg-accent/10 p-3.5 text-xs leading-relaxed text-muted">
+              <div className="mb-6 flex items-start gap-2.5 border border-line-strong border-l-4 border-l-accent p-3.5 text-xs leading-relaxed text-muted">
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
                 <p>{t(ui.contact.notConfigured)}</p>
               </div>
@@ -201,7 +201,7 @@ export function Contact() {
 
                 <div aria-live="polite">
                   {mailtoOpened && (
-                    <p className="flex items-start gap-2 rounded-xl border border-accent/30 bg-accent/10 p-3.5 text-sm text-foreground">
+                    <p className="flex items-start gap-2 border border-line-strong border-l-4 border-l-accent p-3.5 text-sm text-foreground">
                       <MailCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
                       <span>
                         {t(ui.contact.mailtoOpened)}{" "}

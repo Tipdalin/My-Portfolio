@@ -54,9 +54,13 @@ function Sparkle({ size }: { size: number }) {
   );
 }
 
-// Taurus constellation: simplified real star map — the Hyades "V" face with
-// Aldebaran (brightest), the two horn tips (Elnath β and ζ Tau), and the body
-// stars (λ, ξ Tau). Lines draw themselves in on load via the pathLength trick.
+// Taurus constellation: a simplified real star map — the Hyades "V" face,
+// Aldebaran (the bright one), the horn tips and the body stars. Lines draw
+// themselves in on load via the pathLength trick.
+//
+// It lives in the bottom-right margin, and only from xl up. This whole layer
+// is fixed, so anywhere inside the centred content column it would shadow the
+// reader down the entire page; narrower viewports have no margin to spare.
 const TAURUS_STARS = [
   { x: 170, y: 12, r: 2.4 }, // β Tau (Elnath), upper horn tip
   { x: 122, y: 46, r: 1.9 }, // ε Tau
@@ -80,7 +84,7 @@ const TAURUS_LINES = [
 
 function TaurusConstellation() {
   return (
-    <div className="constellation absolute top-[14%] left-[3%] w-40 text-accent sm:top-[16%] sm:left-[6%] sm:w-52">
+    <div className="constellation absolute right-5 bottom-8 hidden w-32 text-accent xl:block 2xl:w-40">
       <svg viewBox="0 0 200 160" aria-hidden>
         {TAURUS_LINES.map(([a, b], i) => (
           <line
@@ -109,7 +113,7 @@ function TaurusConstellation() {
           />
         ))}
         <text x="96" y="150" textAnchor="middle" className="constellation-label">
-          TAURUS 
+          TAURUS
         </text>
       </svg>
     </div>

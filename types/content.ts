@@ -1,5 +1,5 @@
 /** Supported portfolio languages. */
-export type Locale = "en" | "ko";
+export type Locale = "en" | "ko" | "km";
 
 /** A string available in every supported language. */
 export type Localized = Record<Locale, string>;
@@ -24,6 +24,8 @@ export interface Personal {
   location: Localized;
   email: string;
   resumeUrl: string;
+  /** Filename the resume is saved as when downloaded. */
+  resumeFileName: string;
   socials: SocialLink[];
 }
 

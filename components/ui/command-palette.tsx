@@ -10,21 +10,13 @@ import {
   useSyncExternalStore,
 } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import {
-  FileDown,
-  Hash,
-  Languages,
-  Mail,
-  Moon,
-  Search,
-  Sun,
-} from "lucide-react";
+import { FileDown, Hash, Languages, Mail, Moon, Search, Sun } from "lucide-react";
 import type { ComponentType } from "react";
 import { useTheme } from "@/components/providers/theme-provider";
-import { useLocale } from "@/components/providers/locale-provider";
+import { LOCALES, useLocale } from "@/components/providers/locale-provider";
 import { personal } from "@/data/personal";
-import { ui } from "@/data/ui";
-import { cn } from "@/lib/utils";
+import { langNames, ui } from "@/data/ui";
+import { cn, formatLang } from "@/lib/utils";
 
 const SECTION_IDS = [
   "home",
@@ -89,7 +81,7 @@ export function CommandPalette() {
     const sections: Command[] = SECTION_IDS.map((id) => ({
       id: `go-${id}`,
       label: t(ui.nav[id]),
-      keywords: `${ui.nav[id].en} ${ui.nav[id].ko}`,
+      keywords: `${ui.nav[id].en} ${ui.nav[id].ko} ${ui.nav[id].km}`,
       icon: Hash,
       group: "sections",
       perform: () => {
@@ -97,27 +89,30 @@ export function CommandPalette() {
         history.replaceState(null, "", `#${id}`);
       },
     }));
+    // One entry per language the visitor is not already reading, so a locale
+    // can be picked directly instead of cycled through.
+    const languages: Command[] = LOCALES.filter((target) => target !== locale).map((target) => ({
+      id: `lang-${target}`,
+      label: formatLang(t(ui.command.switchLang), t(langNames[target])),
+      keywords: `language 언어 ភាសា ${target} ${Object.values(langNames[target]).join(" ")}`,
+      icon: Languages,
+      group: "actions",
+      perform: () => setLocale(target),
+    }));
     const actions: Command[] = [
       {
         id: "theme",
         label: theme === "dark" ? t(ui.command.lightTheme) : t(ui.command.darkTheme),
-        keywords: "theme dark light mode 테마 다크 라이트",
+        keywords: "theme dark light mode 테마 다크 라이트 ផ្ទាំងពណ៌ ងងឹត ស្រាល",
         icon: theme === "dark" ? Sun : Moon,
         group: "actions",
         perform: toggleTheme,
       },
-      {
-        id: "lang",
-        label: t(ui.command.switchLang),
-        keywords: "language english korean 언어 한국어 영어",
-        icon: Languages,
-        group: "actions",
-        perform: () => setLocale(locale === "en" ? "ko" : "en"),
-      },
+      ...languages,
       {
         id: "resume",
         label: t(ui.command.resume),
-        keywords: "resume cv download 이력서 다운로드",
+        keywords: "resume cv download 이력서 다운로드 ទាញយក",
         icon: FileDown,
         group: "actions",
         perform: () => window.open(personal.resumeUrl, "_blank", "noopener"),
@@ -125,7 +120,7 @@ export function CommandPalette() {
       {
         id: "email",
         label: t(ui.command.email),
-        keywords: "email contact mail 이메일 연락 메일",
+        keywords: "email contact mail 이메일 연락 메일 អ៊ីមែល ទំនាក់ទំនង",
         icon: Mail,
         group: "actions",
         perform: () => {
@@ -209,7 +204,7 @@ export function CommandPalette() {
         onClick={openPalette}
         aria-label={t(ui.command.open)}
         title={`${t(ui.command.open)} (${hint})`}
-        className="flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-muted transition-colors hover:bg-surface-2 hover:text-foreground"
+        className="flex h-9 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-muted transition-colors hover:bg-foreground hover:text-background"
       >
         <Search className="h-4 w-4" aria-hidden />
         <kbd className="hidden rounded-md border border-line-strong bg-surface px-1.5 py-0.5 font-sans text-[10px] font-semibold tracking-wide lg:inline">
@@ -224,7 +219,7 @@ export function CommandPalette() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
-            className="fixed inset-0 z-60 bg-black/40 backdrop-blur-sm"
+            className="fixed inset-0 z-60 bg-[#17161a]/70"
             onClick={close}
           >
             <motion.div
@@ -302,7 +297,7 @@ export function CommandPalette() {
                                 className={cn(
                                   "flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors",
                                   active
-                                    ? "bg-surface-2 text-foreground"
+                                    ? "bg-accent text-accent-fg"
                                     : "text-muted hover:text-foreground",
                                 )}
                               >

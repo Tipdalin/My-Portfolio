@@ -26,18 +26,18 @@ function subscribe(callback: () => void) {
 }
 
 function getSnapshot(): Theme {
-  return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
 }
 
 function getServerSnapshot(): Theme {
-  return "dark";
+  return "light";
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   const toggleTheme = useCallback(() => {
-    const next: Theme = getSnapshot() === "dark" ? "light" : "dark";
+    const next: Theme = getSnapshot() === "light" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", next);
     document.documentElement.style.colorScheme = next;
     try {

@@ -3,6 +3,18 @@
 import { createContext, useCallback, useContext, useSyncExternalStore } from "react";
 import type { Locale, Localized } from "@/types/content";
 
+/** Every supported locale, in the order the switcher cycles through them. */
+export const LOCALES = ["en", "km", "ko"] as const satisfies readonly Locale[];
+
+function isLocale(value: string): value is Locale {
+  return (LOCALES as readonly string[]).includes(value);
+}
+
+/** The locale the switcher moves to next, wrapping around the list. */
+export function nextLocale(current: Locale): Locale {
+  return LOCALES[(LOCALES.indexOf(current) + 1) % LOCALES.length];
+}
+
 interface LocaleContextValue {
   locale: Locale;
   setLocale: (locale: Locale) => void;
@@ -24,7 +36,8 @@ function subscribe(callback: () => void) {
 }
 
 function getSnapshot(): Locale {
-  return document.documentElement.lang === "ko" ? "ko" : "en";
+  const lang = document.documentElement.lang;
+  return isLocale(lang) ? lang : "en";
 }
 
 function getServerSnapshot(): Locale {

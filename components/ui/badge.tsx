@@ -6,13 +6,15 @@ interface BadgeProps {
   accent?: boolean;
 }
 
-/** Small pill chip for tech tags and labels. */
+/** Small square tag for tech labels. */
 export function Badge({ children, className, accent = false }: BadgeProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium",
-        accent ? "border-accent/30 bg-accent/10 text-accent" : "border-line bg-surface text-muted",
+        "inline-flex items-center gap-1.5 border px-2.5 py-1 text-[11px] font-medium tracking-wide uppercase",
+        accent
+          ? "border-accent bg-accent text-accent-fg"
+          : "border-line-strong bg-transparent text-foreground",
         className,
       )}
     >

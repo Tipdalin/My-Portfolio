@@ -34,7 +34,7 @@ export function Footer() {
       <div className="mx-auto flex max-w-5xl flex-col gap-10 px-4 py-12 sm:px-6">
         <div className="flex flex-col items-start justify-between gap-8 sm:flex-row">
           <div className="max-w-xs">
-            <p className="font-display text-lg font-bold">
+            <p className="font-display text-lg tracking-tight uppercase">
               <span className="text-gradient">{personal.name}</span>
             </p>
             <p className="mt-2 text-sm text-muted">{t(personal.tagline)}</p>

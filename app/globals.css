@@ -4,53 +4,54 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ---------------------------------------------------------------------------
-   Design tokens — raw values per theme.
-   Dark is the default (set on :root); light overrides via [data-theme="light"].
+   Design tokens — an editorial/print palette: cream paper, oxblood red, ink.
+   Paper is the DEFAULT theme (:root); [data-theme="dark"] inverts it to ink.
 --------------------------------------------------------------------------- */
 /*
- * Brand color: #7C3AED (digital lavender / violet) — the ONLY accent hue,
- * with a soft orchid-pink tint as the far end of subtle gradients.
- * Backgrounds and text are strictly neutral (charcoal / white / gray);
- * lavender appears sparingly: accents, buttons, glows. Dark-theme accent TEXT
- * uses a readable tint (#a78bfa); buttons use the deep brand pair with white
- * text in both themes.
+ * Oxblood (#6b0f15) is the only accent hue, used at full strength rather than
+ * as a tint — this palette gets its character from contrast, not from glow.
+ * Backgrounds are warm paper, text is near-black ink. The *-2 variants sit
+ * deliberately close to their base so the gradient utilities still scattered
+ * through the components resolve to what reads as a flat block of colour.
  */
 :root {
-  --brand: #7c3aed;
-  --brand-2: #6d28d9;
-  --bg: #0a0a0b;
-  --bg-2: #131316;
-  --surface: rgba(255, 255, 255, 0.045);
-  --surface-2: rgba(255, 255, 255, 0.09);
-  --fg: #f4f4f5;
-  --muted: #a1a1aa;
-  --line: rgba(255, 255, 255, 0.09);
-  --line-strong: rgba(255, 255, 255, 0.18);
-  --accent: #a78bfa;
-  --accent-2: #f0abfc;
-  --accent-fg: #ffffff;
-  --glow: rgba(167, 139, 250, 0.13);
-  --shadow-glass-val: 0 8px 32px rgba(0, 0, 0, 0.4);
-  --orb-opacity: 0.5;
+  --brand: #6b0f15;
+  --brand-2: #5a0c11;
+  --bg: #ece4d6;
+  --bg-2: #f6f1e7;
+  --surface: #f3ede1;
+  --surface-2: #e4daca;
+  --fg: #17161a;
+  --muted: #5d574e;
+  --line: rgba(23, 22, 26, 0.22);
+  --line-strong: rgba(23, 22, 26, 0.55);
+  --accent: #6b0f15;
+  --accent-2: #7d1319;
+  --accent-fg: #f6f1e7;
+  /* No bloom in a print palette: this kills the glow shadows and card sheen. */
+  --glow: transparent;
+  --shadow-glass-val: none;
+  --orb-opacity: 0;
 }
 
-[data-theme="light"] {
-  --brand: #7c3aed;
-  --brand-2: #6d28d9;
-  --bg: #fafafa;
-  --bg-2: #ffffff;
-  --surface: rgba(255, 255, 255, 0.62);
-  --surface-2: rgba(255, 255, 255, 0.85);
-  --fg: #18181b;
-  --muted: #52525b;
-  --line: rgba(24, 24, 27, 0.1);
-  --line-strong: rgba(24, 24, 27, 0.2);
-  --accent: #6d28d9;
-  --accent-2: #a21caf;
-  --accent-fg: #ffffff;
-  --glow: rgba(124, 58, 237, 0.09);
-  --shadow-glass-val: 0 8px 28px rgba(24, 24, 27, 0.08);
-  --orb-opacity: 0.3;
+[data-theme="dark"] {
+  --brand: #8b1219;
+  --brand-2: #6b0f15;
+  --bg: #17161a;
+  --bg-2: #1f1d20;
+  --surface: #211f23;
+  --surface-2: #2b282c;
+  --fg: #ece4d6;
+  --muted: #9a9183;
+  --line: rgba(236, 228, 214, 0.22);
+  --line-strong: rgba(236, 228, 214, 0.5);
+  /* Oxblood is unreadable on ink, so accent text steps up to a brighter red. */
+  --accent: #d2434c;
+  --accent-2: #c23740;
+  --accent-fg: #f6f1e7;
+  --glow: transparent;
+  --shadow-glass-val: none;
+  --orb-opacity: 0;
 }
 
 /* Expose tokens to Tailwind utilities (bg-background, text-muted, border-line, …). */
@@ -69,11 +70,33 @@
   --color-accent-2: var(--accent-2);
   --color-accent-fg: var(--accent-fg);
 
-  --font-sans: var(--font-inter), var(--font-noto-kr), ui-sans-serif, system-ui, sans-serif;
+  /*
+   * Anton is the poster face: one weight, set in caps, very tight. Newsreader
+   * is the text face — this layout is serif-bodied like a printed page, so
+   * --font-sans (what <body> and the font-sans utility resolve to) points at
+   * a serif on purpose. Korean and Khmer follow, as before.
+   */
+  --font-sans:
+    var(--font-newsreader), var(--font-noto-kr), var(--font-kantumruy), ui-serif, Georgia, serif;
   --font-display:
-    var(--font-space-grotesk), var(--font-noto-kr), ui-sans-serif, system-ui, sans-serif;
+    var(--font-anton), var(--font-noto-kr), var(--font-kantumruy), ui-sans-serif, system-ui,
+    sans-serif;
 
   --shadow-glass: var(--shadow-glass-val);
+
+  /*
+   * Nothing is rounded. Overriding the radius scale here flattens every
+   * rounded-sm…rounded-4xl in the codebase from one place; rounded-full is a
+   * hardcoded value in Tailwind v4, so it gets its own override below.
+   */
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
 
   --animate-float: float 7s ease-in-out infinite;
   --animate-float-slow: float 11s ease-in-out infinite;
@@ -86,6 +109,13 @@
     50% {
       transform: translateY(-14px);
     }
+  }
+}
+
+/* The other half of the no-radius rule — see --radius-* above. */
+@layer utilities {
+  .rounded-full {
+    border-radius: 0;
   }
 }
 
@@ -104,28 +134,60 @@ body {
     color 0.35s ease;
 }
 
+/* ---------------------------------------------------------------------------
+   Khmer typography. Kantumruy Pro stacks vowels above and subscript
+   consonants below the baseline, so Khmer needs looser leading than Latin,
+   and letter-spacing must stay at 0 — spacing out the glyphs pulls a cluster
+   visually apart. Scoped to [lang="km"], so English and Korean are untouched.
+--------------------------------------------------------------------------- */
+[lang="km"] body {
+  line-height: 1.75;
+}
+
+[lang="km"] h1,
+[lang="km"] h2,
+[lang="km"] h3 {
+  line-height: 1.4;
+}
+
+/* Neutralise every Tailwind tracking utility, arbitrary values included.
+   The attribute selector also outranks the single-class utility, so no
+   !important is needed. */
+[lang="km"] [class*="tracking-"] {
+  letter-spacing: normal;
+}
+
+/*
+ * Anton carries no Hangul or Khmer, so Korean and Khmer headings fall through
+ * to Noto Sans KR / Kantumruy Pro — at regular weight they would read as thin
+ * beside a poster face, so give them real weight. Both are variable fonts, so
+ * 700 is a real cut, not a synthetic one. Unlayered, so it beats the utility.
+ */
+[lang="ko"] .font-display,
+[lang="km"] .font-display {
+  font-weight: 700;
+}
+
 ::selection {
-  background: var(--brand);
-  color: #ffffff;
+  background: var(--accent);
+  color: var(--accent-fg);
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 4px;
 }
 
 /* Subtle themed scrollbar */
 @media (min-width: 768px) {
   ::-webkit-scrollbar {
-    width: 10px;
+    width: 12px;
   }
   ::-webkit-scrollbar-track {
     background: var(--bg);
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--line-strong);
-    border-radius: 8px;
+    background: var(--accent);
   }
   ::-webkit-scrollbar-thumb:hover {
     background: var(--muted);
@@ -133,36 +195,29 @@ body {
 }
 
 @layer components {
-  /* Frosted glass surface — the core visual primitive of the site. */
+  /*
+   * The core surface primitive. Was frosted glass; now a flat panel with a
+   * hard rule around it — a printed page has edges, not blur. The class names
+   * are kept so no markup has to change.
+   */
   .glass {
     border: 1px solid var(--line);
     background: var(--surface);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    box-shadow: var(--shadow-glass-val);
   }
 
   .glass-strong {
     border: 1px solid var(--line-strong);
     background: var(--surface-2);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    box-shadow: var(--shadow-glass-val);
   }
 
-  /* Gradient accent text with a slow, subtle shimmer */
+  /* Was a shimmering gradient; now a flat block of oxblood. */
   .text-gradient {
-    background: linear-gradient(100deg, var(--accent), var(--accent-2), var(--accent));
-    background-size: 200% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: gradient-shift 9s ease-in-out infinite;
+    color: var(--accent);
   }
 
-  /* Animated underline for inline links */
+  /* Animated underline for inline links — one solid rule, no gradient. */
   .link-underline {
-    background-image: linear-gradient(100deg, var(--accent), var(--accent-2));
+    background-image: linear-gradient(var(--accent), var(--accent));
     background-size: 0% 2px;
     background-position: 0 100%;
     background-repeat: no-repeat;
@@ -172,6 +227,26 @@ body {
   .link-underline:focus-visible {
     background-size: 100% 2px;
   }
+}
+
+/* ---------------------------------------------------------------------------
+   DECORATION SWITCH-OFF
+   The glow-era ambient layer (aurora, orbs, drifting particle dust, the moon,
+   sparkles, shooting stars, seasonal snow/leaves) and the stardust cursor
+   trail read as smudges on cream paper, so they stay off. The Taurus
+   constellation is the exception — a star chart is a print motif, and it is
+   restyled for this palette below. The components and their CSS are left
+   intact; deleting these rules restores the old look.
+--------------------------------------------------------------------------- */
+.aurora,
+.orb,
+.particle,
+.moon,
+.star-sparkle,
+.shooting-star,
+.snow-layer,
+.cursor-spark {
+  display: none !important;
 }
 
 /* ---------------------------------------------------------------------------
@@ -363,10 +438,6 @@ body {
   inset: 0;
 }
 
-[data-theme="light"] .celestial {
-  opacity: 0.22;
-}
-
 .moon {
   animation: moon-float 14s ease-in-out infinite;
   filter: drop-shadow(0 0 18px rgba(167, 139, 250, 0.35));
@@ -445,6 +516,41 @@ body {
   50% {
     transform: translateY(-8px);
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Taurus star chart — restyled for paper. Engraved rather than glowing:
+   hairline rules, solid oxblood stars, a letterspaced caps label. It keeps
+   its original behaviour (draws itself in on load, twinkles, drifts), and
+   the reduced-motion block further down still freezes it fully drawn.
+
+   These rules MUST stay after the originals above to win the cascade.
+--------------------------------------------------------------------------- */
+.constellation {
+  color: var(--accent);
+  /* A watermark in the margin, not a feature — it sits behind everything. */
+  opacity: 0.45;
+}
+
+.constellation-line {
+  stroke-width: 1.1;
+  opacity: 0.6;
+}
+
+.constellation-star {
+  /* No bloom — a printed star is a filled dot. */
+  filter: none;
+}
+
+.constellation-bright {
+  fill: var(--accent);
+  filter: none;
+}
+
+.constellation-label {
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  opacity: 0;
 }
 
 .star-sparkle {

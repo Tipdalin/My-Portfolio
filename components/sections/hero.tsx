@@ -8,28 +8,9 @@ import { useLocale } from "@/components/providers/locale-provider";
 import { Button } from "@/components/ui/button";
 import { Magnetic } from "@/components/animations/magnetic";
 import { SocialIcon } from "@/components/ui/social-icon";
+import { RevealWords } from "@/components/animations/reveal-words";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-
-/** Word-by-word masked slide-up reveal for the headline. */
-function RevealWords({ text, delay = 0 }: { text: string; delay?: number }) {
-  return (
-    <span className="inline-flex flex-wrap justify-center gap-x-[0.28em] sm:justify-start">
-      {text.split(" ").map((word, i) => (
-        <span key={`${word}-${i}`} className="inline-block overflow-hidden pb-1">
-          <motion.span
-            className="inline-block"
-            initial={{ y: "110%" }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.8, delay: delay + i * 0.08, ease: EASE }}
-          >
-            {word}
-          </motion.span>
-        </span>
-      ))}
-    </span>
-  );
-}
 
 const fadeUp = (delay: number) => ({
   initial: { opacity: 0, y: 20 },
@@ -84,14 +65,24 @@ export function Hero() {
           {t(ui.hero.greeting)}
         </motion.p>
 
-        <h1 className="font-display text-5xl leading-[1.05] font-bold tracking-tight sm:text-6xl lg:text-7xl">
+        <h1 className="font-display text-6xl leading-[0.9] tracking-[-0.02em] uppercase sm:text-7xl lg:text-8xl">
           <span className="text-gradient">
-            <RevealWords text={personal.name} delay={0.35} />
+            <RevealWords
+              text={personal.name}
+              delay={0.35}
+              trigger="mount"
+              className="justify-center sm:justify-start"
+            />
           </span>
         </h1>
 
-        <h2 className="font-display mt-3 text-2xl font-semibold text-muted sm:text-3xl lg:text-4xl">
-          <RevealWords text={t(personal.title)} delay={0.6} />
+        <h2 className="font-display mt-2 text-3xl leading-[0.95] tracking-tight text-foreground uppercase sm:text-4xl lg:text-5xl">
+          <RevealWords
+            text={t(personal.title)}
+            delay={0.6}
+            trigger="mount"
+            className="justify-center sm:justify-start"
+          />
         </h2>
 
         <motion.p
@@ -123,7 +114,7 @@ export function Hero() {
               target={s.href.startsWith("http") ? "_blank" : undefined}
               rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
               aria-label={s.label}
-              className="glass flex h-10 w-10 items-center justify-center rounded-full text-muted transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:text-accent"
+              className="flex h-10 w-10 items-center justify-center border border-line-strong text-foreground transition-colors duration-200 hover:bg-foreground hover:text-background"
             >
               <SocialIcon name={s.icon} className="h-4.5 w-4.5" />
             </a>

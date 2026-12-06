@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import { Reveal } from "@/components/animations/reveal";
+import { RevealWords } from "@/components/animations/reveal-words";
 import { cn } from "@/lib/utils";
 
 interface SectionHeadingProps {
@@ -26,21 +27,21 @@ export function SectionHeading({
       )}
     >
       <Reveal>
-        <span className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-4 py-1.5 text-xs font-semibold tracking-widest text-accent uppercase">
+        <span className="inline-flex items-center gap-2 bg-accent px-3 py-1 text-[11px] font-semibold tracking-[0.2em] text-accent-fg uppercase">
           {eyebrow}
         </span>
       </Reveal>
-      <Reveal delay={0.08}>
-        <h2 className="font-display max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-          {title}
-        </h2>
-      </Reveal>
+      <h2 className="font-display max-w-3xl text-4xl leading-[0.95] tracking-[-0.015em] uppercase sm:text-5xl lg:text-6xl">
+        <RevealWords
+          text={title}
+          delay={0.08}
+          gap={0.05}
+          className={align === "center" ? "justify-center" : "justify-start"}
+        />
+      </h2>
       <motion.span
         aria-hidden
-        className={cn(
-          "h-1 w-16 rounded-full bg-gradient-to-r from-accent to-accent-2",
-          align === "center" ? "origin-center" : "origin-left",
-        )}
+        className={cn("h-1.5 w-24 bg-accent", align === "center" ? "origin-center" : "origin-left")}
         initial={{ scaleX: 0, opacity: 0 }}
         whileInView={{ scaleX: 1, opacity: 1 }}
         viewport={{ once: true, margin: "-60px" }}
