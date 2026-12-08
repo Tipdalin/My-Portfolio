@@ -8,11 +8,11 @@ export const timeline: TimelineEntry[] = [
   {
     id: "kshrd-advanced",
     kind: "education",
-    period: { en: "2026 — Present", ko: "2026 — 현재", km: "២០២៦ — បច្ចុប្បន្ន" },
+    period: { en: "Jul — Dec 2026", ko: "2026년 7월 — 12월", km: "កក្កដា — ធ្នូ ២០២៦" },
     title: {
-      en: "Advanced Course — DevOps & AI",
-      ko: "심화 과정 — DevOps & AI",
-      km: "វគ្គកម្រិតខ្ពស់ — DevOps និង AI",
+      en: "Advanced Course — AI Engineering & DevOps (630 hours)",
+      ko: "심화 과정 — AI 엔지니어링 & DevOps (630시간)",
+      km: "វគ្គកម្រិតខ្ពស់ — វិស្វកម្ម AI និង DevOps (៦៣០ ម៉ោង)",
     },
     org: {
       en: "Korea Software HRD Center (KSHRD)",
@@ -20,18 +20,18 @@ export const timeline: TimelineEntry[] = [
       km: "មជ្ឈមណ្ឌល Korea Software HRD (KSHRD)",
     },
     description: {
-      en: "Advanced track following the basic course, focused on DevOps practice — containerization, Kubernetes, and CI/CD pipelines — and AI engineering with locally hosted LLMs (running and serving open models on your own machine).",
-      ko: "기본 과정에 이어지는 심화 트랙으로, 컨테이너화·쿠버네티스·CI/CD 파이프라인 등 DevOps 실무와 로컬 LLM(오픈 모델을 직접 구동·서빙)을 활용한 AI 엔지니어링에 집중합니다.",
-      km: "វគ្គកម្រិតខ្ពស់បន្តពីវគ្គមូលដ្ឋាន ដែលផ្តោតលើការអនុវត្ត DevOps — ការដាក់ក្នុង container, Kubernetes និង pipeline CI/CD — ព្រមទាំងវិស្វកម្ម AI ជាមួយ LLM ដែលដំណើរការក្នុងម៉ាស៊ីនផ្ទាល់ខ្លួន (ដំណើរការ និងផ្តល់សេវាគំរូបើកចំហរនៅលើម៉ាស៊ីនរបស់ខ្លួនឯង)។",
+      en: "Full-time 630-hour programme, 14th generation. Core track — AI Engineering: Mastering Local LLMs: deploying and optimising open models with Python, Ollama, vLLM and Hugging Face, and building RAG pipelines with LangChain and LlamaIndex. Additional track — DevOps Engineering: Linux administration, Docker and Docker Compose, Kubernetes, Jenkins, Argo CD, and cloud infrastructure management.",
+      ko: "14기 풀타임 630시간 과정입니다. 핵심 트랙은 'AI 엔지니어링 — 로컬 LLM 마스터하기'로, Python·Ollama·vLLM·Hugging Face로 오픈 모델을 배포·최적화하고 LangChain과 LlamaIndex로 RAG 파이프라인을 구축했습니다. 추가 트랙은 DevOps 엔지니어링으로, Linux 운영, Docker와 Docker Compose, 쿠버네티스, Jenkins, Argo CD, 클라우드 인프라 관리를 다뤘습니다.",
+      km: "កម្មវិធីពេញម៉ោង ៦៣០ ម៉ោង ជំនាន់ទី ១៤។ ផ្នែកស្នូល — វិស្វកម្ម AI៖ ជំនាញលើ LLM ក្នុងម៉ាស៊ីនផ្ទាល់ខ្លួន៖ ការដាក់ឱ្យដំណើរការ និងបង្កើនប្រសិទ្ធភាពគំរូបើកចំហរដោយប្រើ Python, Ollama, vLLM និង Hugging Face ព្រមទាំងការសាងសង់ pipeline RAG ជាមួយ LangChain និង LlamaIndex។ ផ្នែកបន្ថែម — វិស្វកម្ម DevOps៖ ការគ្រប់គ្រង Linux, Docker និង Docker Compose, Kubernetes, Jenkins, Argo CD និងការគ្រប់គ្រងហេដ្ឋារចនាសម្ព័ន្ធ cloud។",
     },
-    tech: ["Docker", "Kubernetes", "CI/CD", "Local LLMs"],
+    tech: ["Python", "Ollama", "vLLM", "LangChain", "Kubernetes", "Argo CD"],
   },
   {
     id: "kshrd-basic",
     kind: "education",
     period: { en: "Feb — Jul 2026", ko: "2026년 2월 — 7월", km: "កុម្ភៈ — កក្កដា ២០២៦" },
     title: {
-      en: "Basic Course — Full-Stack Development (810 hours)",
+      en: "Basic Course — Software Experts Training (810 hours)",
       ko: "기본 과정 — 풀스택 개발 (810시간)",
       km: "វគ្គមូលដ្ឋាន — ការអភិវឌ្ឍ Full-Stack (៨១០ ម៉ោង)",
     },
@@ -102,18 +102,19 @@ export const timeline: TimelineEntry[] = [
   {
     id: "etec-2022",
     kind: "education",
-    period: { en: "2022 — 2023", ko: "2022 — 2023", km: "២០២២ — ២០២៣" },
+    period: { en: "2022 — 2025", ko: "2022 — 2025", km: "២០២២ — ២០២៥" },
     title: {
-      en: "Training Program",
-      ko: "교육 과정",
-      km: "កម្មវិធីបណ្តុះបណ្តាល",
+      en: "C/C++, OOP & PHP/Laravel Courses",
+      ko: "C/C++, 객체지향 & PHP/Laravel 과정",
+      km: "វគ្គសិក្សា C/C++, OOP និង PHP/Laravel",
     },
     org: { en: "ETEC Training Center", ko: "ETEC 트레이닝 센터", km: "មជ្ឈមណ្ឌលបណ្តុះបណ្តាល ETEC" },
     description: {
-      en: "Supplementary training completed alongside the first year of my degree.",
-      ko: "학사 1학년과 병행하여 수료한 보충 교육 과정입니다.",
-      km: "ការបណ្តុះបណ្តាលបន្ថែម ដែលបានបញ្ចប់ស្របពេលជាមួយឆ្នាំសិក្សាទីមួយនៃសញ្ញាបត្ររបស់ខ្ញុំ។",
+      en: "Supplementary programming courses taken alongside my degree — C and C++, object-oriented programming, and web development with PHP and Laravel.",
+      ko: "학위 과정과 병행하여 수강한 보충 프로그래밍 과정 — C와 C++, 객체지향 프로그래밍, 그리고 PHP와 Laravel을 활용한 웹 개발입니다.",
+      km: "វគ្គសិក្សាសរសេរកម្មវិធីបន្ថែម ដែលបានរៀនស្របពេលជាមួយការសិក្សាថ្នាក់បរិញ្ញាបត្រ — C និង C++, ការសរសេរកម្មវិធីតាមបែប OOP និងការអភិវឌ្ឍគេហទំព័រដោយប្រើ PHP និង Laravel។",
     },
+    tech: ["C", "C++", "OOP", "PHP", "Laravel"],
   },
   {
     id: "highschool-2021",

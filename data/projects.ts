@@ -2,10 +2,16 @@ import type { Project } from "@/types/content";
 
 /**
  * ============================================================
- * Real projects. `github` / `demo` are null until real links
- * exist, so the UI shows an honest "links coming soon" state
- * instead of a 404. Images live in /public/projects/
- * (roughly 16:10 aspect ratio works best on the cards).
+ * Real projects, both built in teams during the KSHRD courses.
+ * Each carries the role this person actually held, because an
+ * unattributed team project invites a reader to guess, and they
+ * usually guess low.
+ *
+ * `github` / `demo` are null until real links exist, so the UI
+ * shows an honest "links coming soon" state instead of a 404.
+ * These are the single most valuable thing still missing from
+ * this site: the code is the evidence. Images live in
+ * /public/projects/ (roughly 16:10 works best on the cards).
  * ============================================================
  */
 export const projects: Project[] = [
@@ -24,8 +30,14 @@ export const projects: Project[] = [
       km: "ក្រុមការងារអាចបញ្ចូលឯកសារកំណត់ API គ្រប់គ្រងកំណែច្រើន និងប្រៀបធៀបពួកវាចំហៀងគ្នា ដោយចាត់ថ្នាក់ការផ្លាស់ប្តូរជា breaking ឬ non-breaking — ជាការយល់ដឹងដែលឯកសារ Swagger និង Git diff តែម្នាក់ឯងមិនអាចផ្តល់បាន។ Spring AI បំប្លែង diff ដើមទៅជាសេចក្តីសង្ខេបជាភាសាងាយយល់ ហើយលំហូរការងារតាមតួនាទី (ម្ចាស់ អ្នកពិនិត្យ អ្នករួមចំណែក) ជួយធានាថាការផ្លាស់ប្តូរត្រូវបានពិនិត្យ និងប្រាស្រ័យទាក់ទងគ្នាទូទាំងក្រុម។",
     },
     image: "/projects/apilens.png",
-    imageAlt: "APILens landing page showing an API version comparison with breaking changes highlighted",
-    tech: ["Next.js", "Spring Boot", "Spring AI", "REST APIs"],
+    imageAlt:
+      "APILens landing page showing an API version comparison with breaking changes highlighted",
+    role: {
+      en: "UX/UI design & frontend",
+      ko: "UX/UI 디자인 & 프런트엔드",
+      km: "ការរចនា UX/UI និង frontend",
+    },
+    tech: ["Next.js", "Spring Boot", "Spring AI", "PostgreSQL", "REST APIs"],
     category: "fullstack",
     github: null, // PLACEHOLDER — add your repo URL
     demo: null, // PLACEHOLDER — add your live demo URL
@@ -46,7 +58,13 @@ export const projects: Project[] = [
       km: "សិស្សអាចរៀបចំសម្ភារៈសិក្សា បង្កើតសេចក្តីសង្ខេប និង flashcard ធ្វើតេស្តដែលឱ្យពិន្ទុស្វ័យប្រវត្តិ និងសួរគ្រូបង្រៀន AI អំពីសម្ភារៈរបស់ខ្លួនជាភាសាអង់គ្លេស ឬខ្មែរ។ គ្រូបង្រៀនគ្រប់គ្រងថ្នាក់រៀន និងមុខវិជ្ជា ព្រមទាំងចែករំលែកធនធាន។ រីឯអ្នកគ្រប់គ្រងវិញ ទទួលបន្ទុកគណនី តួនាទី និងប្រតិបត្តិការថ្នាក់រៀន — បីតួនាទី មួយវេទិកា។",
     },
     image: "/projects/insighthub.png",
-    imageAlt: "InsightHub landing page with the instructor dashboard beneath a large InsightHub headline",
+    imageAlt:
+      "InsightHub landing page with the instructor dashboard beneath a large InsightHub headline",
+    role: {
+      en: "UX/UI, frontend & deployment",
+      ko: "UX/UI, 프런트엔드 & 배포",
+      km: "UX/UI, frontend និងការដាក់ឱ្យប្រើប្រាស់",
+    },
     tech: ["Next.js", "Spring Boot", "LLM APIs", "REST APIs"],
     category: "fullstack",
     github: null, // PLACEHOLDER — add your repo URL

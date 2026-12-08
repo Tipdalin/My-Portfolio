@@ -42,9 +42,12 @@ function PhotoCard({ photo }: { photo: GalleryPhoto }) {
       {/* A plain frame, not .glass: a blurred backdrop is invisible behind an
           opaque photo, and 30-odd blurred layers sliding at once is the one
           thing that would make this strip stutter. */}
-      <div className="h-full border border-line bg-surface p-1.5 transition-colors duration-300 group-hover:border-accent">
+      <div className="h-full rounded-2xl border border-line bg-surface p-1.5 transition-colors duration-300 group-hover:border-accent">
         <div
-          className={cn("relative h-full overflow-hidden bg-surface-2", SHAPE_CLASS[photo.shape])}
+          className={cn(
+            "relative h-full overflow-hidden rounded-xl bg-surface-2",
+            SHAPE_CLASS[photo.shape],
+          )}
         >
           <Image
             src={photo.src}
@@ -58,7 +61,7 @@ function PhotoCard({ photo }: { photo: GalleryPhoto }) {
             aria-hidden
             className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 via-black/35 to-transparent"
           />
-          <span className="absolute top-2 left-2 bg-accent px-2 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-accent-fg uppercase">
+          <span className="absolute top-2 left-2 rounded-sm bg-accent px-2 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-accent-fg uppercase">
             {t(photo.tag)}
           </span>
           <figcaption className="absolute inset-x-0 bottom-0 px-3 pb-3 text-xs leading-snug font-medium text-white">
@@ -84,7 +87,7 @@ export function About() {
           <div className="flex flex-col gap-6">
             <Reveal>
               <GlassCard className="p-3">
-                <div className="relative aspect-square overflow-hidden rounded-xl">
+                <div className="relative aspect-square overflow-hidden rounded-md">
                   <Image
                     src="/profile.jpg"
                     alt={`${personal.name} holding the Top Team Award at the KSHRD closing ceremony`}

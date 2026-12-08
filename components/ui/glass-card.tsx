@@ -28,7 +28,7 @@ export function GlassCard({ interactive = true, className, children, ...rest }: 
       ref={ref}
       onPointerMove={interactive ? handlePointerMove : undefined}
       className={cn(
-        "glass group relative overflow-hidden",
+        "glass group relative overflow-hidden rounded-2xl",
         "transition-colors duration-200",
         interactive && "hover:border-accent",
         className,

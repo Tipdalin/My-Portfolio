@@ -1,36 +1,14 @@
 /**
- * Fixed full-page ambient background: slow-drifting aurora orbs, floating
- * particle dust, and a faint grid. Pure CSS animations (transform/opacity
- * only) defined in globals.css — cheap, reduced-motion aware, and simplified
- * on mobile (particles and extra orbs are hidden).
+ * Fixed full-page ambient background.
+ *
+ * What renders is the zodiac layer — the Taurus star chart at three sizes,
+ * the Taurus glyph scattered across the page, and twinkling stars behind
+ * both — over the press-room marks and the animal parade. Pure CSS
+ * animations on transform/opacity only: cheap, reduced-motion aware, and
+ * thinned out on narrow screens.
  */
 
-import { SeasonalFall } from "@/components/animations/seasonal-fall";
-
-// Deterministic particle field (no Math.random — keeps SSR/CSR identical).
-const PARTICLES = [
-  { top: "12%", left: "8%", size: 3, delay: 0, duration: 7 },
-  { top: "22%", left: "28%", size: 2, delay: 1.4, duration: 9 },
-  { top: "9%", left: "55%", size: 2, delay: 2.8, duration: 8 },
-  { top: "18%", left: "78%", size: 3, delay: 0.8, duration: 10 },
-  { top: "34%", left: "90%", size: 2, delay: 3.4, duration: 7 },
-  { top: "42%", left: "12%", size: 2, delay: 2.1, duration: 11 },
-  { top: "50%", left: "45%", size: 3, delay: 4.2, duration: 8 },
-  { top: "58%", left: "70%", size: 2, delay: 1.1, duration: 9 },
-  { top: "66%", left: "22%", size: 3, delay: 3.0, duration: 10 },
-  { top: "72%", left: "85%", size: 2, delay: 0.5, duration: 7 },
-  { top: "80%", left: "40%", size: 2, delay: 2.5, duration: 9 },
-  { top: "86%", left: "62%", size: 3, delay: 4.8, duration: 8 },
-  { top: "30%", left: "60%", size: 2, delay: 5.5, duration: 11 },
-  { top: "76%", left: "6%", size: 2, delay: 1.9, duration: 10 },
-] as const;
-
-// Occasional shooting stars (desktop only); long staggered cycles keep them rare.
-const STARS = [
-  { top: "12%", left: "68%", delay: 2, duration: 21 },
-  { top: "7%", left: "32%", delay: 9, duration: 27 },
-  { top: "24%", left: "86%", delay: 17, duration: 24 },
-] as const;
+import { AnimalParade } from "@/components/animations/animal-parade";
 
 // Fixed twinkling star sparkles (4-point), deterministic positions.
 const SPARKLES = [
@@ -82,9 +60,29 @@ const TAURUS_LINES = [
   [6, 7],
 ] as const;
 
-function TaurusConstellation() {
+interface ConstellationProps {
+  /** Placement and size utilities for this copy of the chart. */
+  className: string;
+  /** Seconds added to every draw and twinkle, so no two charts pulse
+   *  together. */
+  delay?: number;
+  /** Drift period. Varied per copy for the same reason. */
+  float?: number;
+  /** Only the main chart is captioned; three TAURUS labels is a list. */
+  label?: boolean;
+}
+
+function TaurusConstellation({
+  className,
+  delay = 0,
+  float = 18,
+  label = false,
+}: ConstellationProps) {
   return (
-    <div className="constellation absolute right-5 bottom-8 hidden w-32 text-accent xl:block 2xl:w-40">
+    <div
+      className={`constellation absolute text-accent ${className}`}
+      style={{ animationDuration: `${float}s` }}
+    >
       <svg viewBox="0 0 200 160" aria-hidden>
         {TAURUS_LINES.map(([a, b], i) => (
           <line
@@ -95,7 +93,7 @@ function TaurusConstellation() {
             y2={TAURUS_STARS[b].y}
             pathLength={1}
             className="constellation-line"
-            style={{ animationDelay: `${0.5 + i * 0.35}s` }}
+            style={{ animationDelay: `${delay + 0.5 + i * 0.35}s` }}
           />
         ))}
         {TAURUS_STARS.map((s, i) => (
@@ -109,68 +107,194 @@ function TaurusConstellation() {
                 ? "constellation-star constellation-bright"
                 : "constellation-star"
             }
-            style={{ animationDelay: `${i * 0.6}s` }}
+            style={{ animationDelay: `${delay + i * 0.6}s` }}
           />
         ))}
-        <text x="96" y="150" textAnchor="middle" className="constellation-label">
-          TAURUS
-        </text>
+        {label && (
+          <text x="96" y="150" textAnchor="middle" className="constellation-label">
+            TAURUS
+          </text>
+        )}
       </svg>
     </div>
   );
 }
 
-function Moon() {
+/**
+ * The Taurus glyph — the zodiac sign itself: horns over a ring. Stroked in
+ * the accent colour and left open, so at background sizes it still reads as
+ * the symbol rather than filling in to a blob.
+ */
+function TaurusGlyph() {
   return (
-    <div className="moon absolute top-[7%] right-[6%] sm:top-[9%] sm:right-[8%]">
-      <svg viewBox="0 0 100 100" className="h-14 w-14 sm:h-20 sm:w-20" aria-hidden>
-        <defs>
-          <mask id="moon-crescent">
-            <circle cx="50" cy="50" r="38" fill="white" />
-            <circle cx="66" cy="38" r="34" fill="black" />
-          </mask>
-          <radialGradient id="moon-fill" cx="35%" cy="35%" r="80%">
-            <stop offset="0%" stopColor="#f3effc" />
-            <stop offset="100%" stopColor="#c9bcf2" />
-          </radialGradient>
-        </defs>
-        <circle cx="50" cy="50" r="38" fill="url(#moon-fill)" mask="url(#moon-crescent)" />
-      </svg>
-    </div>
+    <svg viewBox="0 0 100 100" aria-hidden>
+      <path
+        d="M22 30 C22 56, 78 56, 78 30"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="7"
+        strokeLinecap="round"
+      />
+      <circle cx="50" cy="68" r="20" fill="none" stroke="currentColor" strokeWidth="7" />
+    </svg>
+  );
+}
+
+// Scattered glyphs. Each carries its own motion, duration and delay, so no two
+// are ever at the same point in their cycle; `show` holds the smaller ones
+// back until there is room for them.
+const GLYPHS = [
+  {
+    className: "top-[18%] left-[16%] w-9",
+    motion: "zodiac-breathe",
+    dur: 9,
+    delay: 0,
+    show: "hidden md:block",
+  },
+  {
+    className: "top-[70%] left-[9%] w-7",
+    motion: "zodiac-drift",
+    dur: 24,
+    delay: 3.5,
+    show: "hidden lg:block",
+  },
+  {
+    className: "top-[30%] right-[12%] w-11",
+    motion: "zodiac-spin",
+    dur: 54,
+    delay: 0,
+    show: "hidden md:block",
+  },
+  {
+    className: "top-[82%] right-[18%] w-8",
+    motion: "zodiac-breathe",
+    dur: 11,
+    delay: 4.2,
+    show: "hidden lg:block",
+  },
+  {
+    className: "top-[6%] left-[44%] w-6",
+    motion: "zodiac-drift",
+    dur: 29,
+    delay: 1.8,
+    show: "block",
+  },
+  {
+    className: "top-[44%] right-[5%] w-9",
+    motion: "zodiac-breathe",
+    dur: 13,
+    delay: 2.4,
+    show: "hidden xl:block",
+  },
+  {
+    className: "top-[88%] left-[34%] w-7",
+    motion: "zodiac-spin",
+    dur: 68,
+    delay: 0,
+    show: "hidden sm:block",
+  },
+] as const;
+
+function ZodiacGlyphs() {
+  return (
+    <>
+      {GLYPHS.map((g, i) => (
+        <div
+          key={i}
+          className={`zodiac-glyph ${g.motion} ${g.className} ${g.show}`}
+          style={{ animationDuration: `${g.dur}s`, animationDelay: `${g.delay}s` }}
+        >
+          <TaurusGlyph />
+        </div>
+      ))}
+    </>
+  );
+}
+
+// Flecks of ink rising off the sheet. Deterministic (no Math.random) so the
+// server and client render the same field.
+const FLECKS = [
+  { left: "6%", top: "28%", size: 4, delay: 0, duration: 13 },
+  { left: "14%", top: "62%", size: 3, delay: 4.5, duration: 16 },
+  { left: "22%", top: "18%", size: 5, delay: 8.2, duration: 14 },
+  { left: "31%", top: "78%", size: 3, delay: 2.1, duration: 18 },
+  { left: "39%", top: "44%", size: 4, delay: 11.4, duration: 15 },
+  { left: "47%", top: "88%", size: 3, delay: 6.3, duration: 12 },
+  { left: "55%", top: "22%", size: 5, delay: 9.8, duration: 17 },
+  { left: "63%", top: "66%", size: 3, delay: 1.2, duration: 14 },
+  { left: "71%", top: "36%", size: 4, delay: 13.0, duration: 16 },
+  { left: "79%", top: "80%", size: 3, delay: 5.4, duration: 13 },
+  { left: "87%", top: "50%", size: 4, delay: 10.1, duration: 19 },
+  { left: "94%", top: "14%", size: 3, delay: 3.3, duration: 15 },
+] as const;
+
+/**
+ * The press-room layer: a drifting halftone field and ledger grid, two
+ * counter-rotating registration rings, a slow wash of ink across the sheet,
+ * and rising flecks. All transform/opacity, all in CSS, all stilled by
+ * prefers-reduced-motion.
+ */
+function PressRoom() {
+  return (
+    <>
+      <div className="press-mask">
+        <div className="press-drift ledger" />
+        <div className="press-drift halftone" />
+      </div>
+
+      {/* Registration rings. Hidden below sm, where there is no margin for
+          them to live in without crossing the text. */}
+      <div className="absolute inset-0 hidden sm:block">
+        <div className="press-ring absolute -top-[18rem] -left-[16rem] h-[42rem] w-[42rem]" />
+        <div className="press-ring press-ring-2 absolute -right-[20rem] -bottom-[24rem] h-[52rem] w-[52rem]" />
+      </div>
+
+      <div className="ink-wash" />
+
+      {/* Flecks: desktop only — twelve extra animating layers is not a trade
+          worth making on a phone. */}
+      <div className="hidden md:block">
+        {FLECKS.map((f, i) => (
+          <span
+            key={i}
+            className="ink-fleck"
+            style={{
+              left: f.left,
+              top: f.top,
+              width: f.size,
+              height: f.size,
+              animationDelay: `${f.delay}s`,
+              animationDuration: `${f.duration}s`,
+            }}
+          />
+        ))}
+      </div>
+    </>
   );
 }
 
 export function AmbientBackground() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      {/* Slow-rotating aurora sweep */}
-      <div className="aurora" />
+      <AnimalParade />
 
-      <div className="orb orb-1" />
-      <div className="orb orb-2" />
-      <div className="orb orb-3" />
-      <div className="orb orb-4" />
+      <PressRoom />
 
-      {/* Shooting stars (desktop only) */}
-      <div className="hidden md:block">
-        {STARS.map((s, i) => (
-          <span
-            key={i}
-            className="shooting-star"
-            style={{
-              top: s.top,
-              left: s.left,
-              animationDelay: `${s.delay}s`,
-              animationDuration: `${s.duration}s`,
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Celestial layer: crescent moon, Taurus constellation, star sparkles */}
+      {/* Zodiac layer: the Taurus chart at three sizes, the glyph scattered
+          across the page, and the star sparkles behind both. */}
       <div className="celestial">
-        <Moon />
-        <TaurusConstellation />
+        <TaurusConstellation className="right-5 bottom-8 hidden w-32 xl:block 2xl:w-40" label />
+        <TaurusConstellation
+          className="top-[11%] left-[4%] hidden w-24 lg:block xl:w-28"
+          delay={1.2}
+          float={23}
+        />
+        <TaurusConstellation
+          className="top-[54%] left-[2%] hidden w-20 2xl:block"
+          delay={2.4}
+          float={27}
+        />
+        <ZodiacGlyphs />
         {SPARKLES.map((s, i) => (
           <span
             key={i}
@@ -186,38 +310,6 @@ export function AmbientBackground() {
           </span>
         ))}
       </div>
-
-      {/* Seasonal layer: snow in winter, tumbling leaves in autumn */}
-      <SeasonalFall />
-
-      {/* Floating particle dust (desktop only) */}
-      <div className="hidden sm:block">
-        {PARTICLES.map((p, i) => (
-          <span
-            key={i}
-            className="particle"
-            style={{
-              top: p.top,
-              left: p.left,
-              width: p.size,
-              height: p.size,
-              animationDelay: `${p.delay}s`,
-              animationDuration: `${p.duration}s`,
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Faint grid overlay for depth */}
-      <div
-        className="absolute inset-0 opacity-[0.04] dark:opacity-[0.05]"
-        style={{
-          backgroundImage:
-            "linear-gradient(var(--line-strong) 1px, transparent 1px), linear-gradient(90deg, var(--line-strong) 1px, transparent 1px)",
-          backgroundSize: "72px 72px",
-          maskImage: "radial-gradient(ellipse 90% 70% at 50% 30%, black 40%, transparent 100%)",
-        }}
-      />
     </div>
   );
 }

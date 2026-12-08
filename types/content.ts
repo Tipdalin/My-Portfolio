@@ -47,12 +47,36 @@ export interface Project {
   details: Localized;
   image: string;
   imageAlt: string;
+  /** What this person actually did on the project. Stating it is both more
+   *  honest than an unqualified team project and more useful to a reader. */
+  role: Localized;
   tech: string[];
   category: ProjectCategory;
   /** Set to a real URL when available; null renders an honest "coming soon" state. */
   github: string | null;
   demo: string | null;
   featured?: boolean;
+}
+
+/** An award or recognition, shown as its own band above the timeline. */
+export interface Achievement {
+  id: string;
+  year: string;
+  /** 1-3 where a podium place was given; omitted for non-ranked recognition. */
+  rank?: number;
+  title: Localized;
+  org: Localized;
+}
+
+/** A scanned certificate. Signatures are redacted in the stored image. */
+export interface Certificate {
+  id: string;
+  src: string;
+  alt: string;
+  title: Localized;
+  issuer: Localized;
+  date: Localized;
+  detail: Localized;
 }
 
 export type TimelineKind = "education" | "work" | "milestone";

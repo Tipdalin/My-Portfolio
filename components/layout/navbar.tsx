@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "@/components/providers/theme-provider";
-import { SoundToggle } from "@/components/layout/sound-toggle";
 import { CommandPalette } from "@/components/ui/command-palette";
 import { nextLocale, useLocale } from "@/components/providers/locale-provider";
 import { useActiveSection } from "@/hooks/use-active-section";
@@ -80,7 +79,7 @@ export function Navbar() {
               {active === id && (
                 <motion.span
                   layoutId="nav-active"
-                  className="absolute inset-0 bg-accent"
+                  className="absolute inset-0 rounded-full bg-accent"
                   transition={{ type: "spring", stiffness: 380, damping: 32 }}
                 />
               )}
@@ -91,7 +90,6 @@ export function Navbar() {
         {/* Controls */}
         <div className="flex items-center gap-1">
           <CommandPalette />
-          <SoundToggle />
           <button
             type="button"
             onClick={() => setLocale(upcoming)}

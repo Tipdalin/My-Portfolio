@@ -87,6 +87,18 @@ export const ui = {
       work: { en: "Experience", ko: "경력", km: "បទពិសោធន៍" },
       milestone: { en: "Milestone", ko: "마일스톤", km: "សមិទ្ធផល" },
     },
+    achievements: {
+      title: { en: "Awards & recognition", ko: "수상 & 활동", km: "ពានរង្វាន់ និងការទទួលស្គាល់" },
+    },
+    certificates: {
+      title: { en: "Certificates", ko: "수료증 & 자격", km: "វិញ្ញាបនបត្រ" },
+      note: {
+        en: "Signatures are redacted. Open a certificate to view it full size.",
+        ko: "서명은 가려져 있습니다. 원본 크기로 보려면 수료증을 여세요.",
+        km: "ហត្ថលេខាត្រូវបានលាក់។ ចុចលើវិញ្ញាបនបត្រ ដើម្បីមើលទំហំពេញ។",
+      },
+      view: { en: "Open full size", ko: "원본 크기로 보기", km: "មើលទំហំពេញ" },
+    },
   },
   projects: {
     eyebrow: { en: "Featured Projects", ko: "주요 프로젝트", km: "គម្រោងសំខាន់ៗ" },
@@ -108,6 +120,12 @@ export const ui = {
     linksSoon: { en: "Links coming soon", ko: "링크 준비 중", km: "តំណនឹងមានឆាប់ៗ" },
     close: { en: "Close", ko: "닫기", km: "បិទ" },
     techUsed: { en: "Technology stack", ko: "기술 스택", km: "បច្ចេកវិទ្យាដែលប្រើ" },
+    myRole: { en: "My role", ko: "담당 역할", km: "តួនាទីរបស់ខ្ញុំ" },
+    teamNote: {
+      en: "Team project — built during the KSHRD courses.",
+      ko: "팀 프로젝트 — KSHRD 과정에서 제작했습니다.",
+      km: "គម្រោងជាក្រុម — បង្កើតឡើងកំឡុងវគ្គសិក្សា KSHRD។",
+    },
   },
   journey: {
     eyebrow: { en: "Development Journey", ko: "성장 여정", km: "ដំណើរអភិវឌ្ឍន៍" },

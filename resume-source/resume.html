@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dalin Tip — Junior DevOps Engineer</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    font-size: 9.3pt; line-height: 1.45; color: #2b2f38;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page { display: flex; width: 210mm; min-height: 297mm; }
+
+  /* ---- sidebar ---- */
+  aside { width: 66mm; background: #343b4d; color: #e8ebf2; padding: 9mm 8mm; }
+  .photo {
+    width: 33mm; height: 33mm; border-radius: 50%; object-fit: cover;
+    display: block; margin: 0 auto 6mm;
+  }
+  aside h2 {
+    font-size: 13.5pt; font-weight: 400; letter-spacing: .04em;
+    text-transform: uppercase; padding-bottom: 1.8mm; margin-bottom: 3.2mm;
+    border-bottom: 1px solid #8f98ad;
+  }
+  aside section { margin-bottom: 5.2mm; }
+  .contact p { margin-bottom: 1.9mm; font-size: 8.9pt; line-height: 1.3; word-break: break-word; }
+  .contact .lbl { color: #aab3c6; }
+  aside ul { list-style: none; }
+  aside li { margin-bottom: 1.9mm; padding-left: 4mm; position: relative; font-size: 8.9pt; line-height: 1.33; }
+  aside li::before {
+    content: ""; position: absolute; left: 0; top: 1.5mm;
+    width: 1.5mm; height: 1.5mm; border-radius: 50%; background: #6f8ec9;
+  }
+  aside b { font-weight: 600; color: #fff; }
+
+  /* ---- main ---- */
+  main { flex: 1; padding: 11mm 10mm; }
+  h1 {
+    font-size: 27pt; font-weight: 700; color: #4a6fa9;
+    letter-spacing: .06em; line-height: 1.05;
+  }
+  .role {
+    font-size: 11.5pt; color: #4a4f5c; letter-spacing: .08em;
+    margin: 1.5mm 0 6mm;
+  }
+  main h2 {
+    font-size: 13pt; font-weight: 400; color: #343b4d;
+    text-transform: uppercase; letter-spacing: .03em;
+    border-bottom: 1px solid #c3c8d4; padding-bottom: 1.6mm;
+    margin: 5.2mm 0 3mm;
+  }
+  main h2:first-of-type { margin-top: 0; }
+  .about { text-align: justify; }
+  .entry { margin-bottom: 3.4mm; padding-left: 4.5mm; position: relative; }
+  .entry::before {
+    content: ""; position: absolute; left: 0; top: 1.7mm;
+    width: 1.6mm; height: 1.6mm; border-radius: 50%; background: #4a6fa9;
+  }
+  .entry .org { font-weight: 700; color: #4a6fa9; }
+  .entry .line { color: #3a3f4b; }
+  .proj { margin-bottom: 4mm; }
+  .proj .name { font-weight: 700; color: #3f6099; }
+  .proj .meta { font-weight: 600; color: #5d7cb0; font-size: 8.8pt; margin-bottom: 1mm; }
+  .proj ul { list-style: none; }
+  .proj li, .plain li { margin-bottom: 1.4mm; padding-left: 4mm; position: relative; }
+  .proj li::before, .plain li::before {
+    content: ""; position: absolute; left: .6mm; top: 1.7mm;
+    width: 1.5mm; height: 1.5mm; border-radius: 50%; background: #8d96a8;
+  }
+  .plain { list-style: none; }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside>
+    <img class="photo" src="photo.jpg" alt="Portrait of Dalin Tip">
+
+    <section class="contact">
+      <h2>Contact</h2>
+      <p><span class="lbl">Phone</span><br>+855 96 798 0780</p>
+      <p><span class="lbl">Email</span><br>dalintip12@gmail.com</p>
+      <p><span class="lbl">Location</span><br>Takhmao, Kandal, Cambodia</p>
+      <p><span class="lbl">GitHub</span><br>github.com/Tipdalin</p>
+      <p><span class="lbl">LinkedIn</span><br>linkedin.com/in/dalin-tip-656b542b4</p>
+      <p><span class="lbl">Portfolio</span><br>www.tipdalin.site</p>
+    </section>
+
+    <section>
+      <h2>Hard Skills</h2>
+      <ul>
+        <li><b>Frontend:</b> Next.js, React, TypeScript</li>
+        <li><b>Backend:</b> Java, Spring Boot, REST APIs</li>
+        <li><b>Database:</b> PostgreSQL, MySQL</li>
+        <li><b>DevOps:</b> Linux, Docker, Kubernetes, Jenkins, Argo CD</li>
+        <li><b>AI:</b> Python, Ollama, vLLM, LangChain, RAG</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Soft Skills</h2>
+      <ul>
+        <li>Teamwork</li>
+        <li>Effective communication</li>
+        <li>Time management</li>
+        <li>User-centered thinking</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Languages</h2>
+      <ul>
+        <li>Khmer (native)</li>
+        <li>English (intermediate)</li>
+        <li>Korean (beginner)</li>
+      </ul>
+    </section>
+  </aside>
+
+  <main>
+    <h1>Dalin Tip</h1>
+    <p class="role">Junior DevOps Engineer</p>
+
+    <h2>About Me</h2>
+    <p class="about">
+      Computer Science student at CADT who loves turning ideas into reliable,
+      user-friendly products. I build with Spring Boot, Next.js and Docker, and
+      I am now learning Kubernetes, Argo CD and local LLMs at KSHRD. Curious,
+      dependable and a strong team player.
+    </p>
+
+    <h2>Education</h2>
+    <div class="entry">
+      <div class="org">Korea Software HRD Center (KSHRD)</div>
+      <div class="line">Advanced Course &ndash; AI Engineering &amp; DevOps, 630 hours (Jul &ndash; Dec 2026)</div>
+      <div class="line">Basic Course &ndash; Software Experts Training, 810 hours (Feb &ndash; Jul 2026)</div>
+    </div>
+    <div class="entry">
+      <div class="org">Cambodia Academy of Digital Technology (CADT)</div>
+      <div class="line">Bachelor of Science in Computer Science (2022 &ndash; 2026)</div>
+    </div>
+    <div class="entry">
+      <div class="org">Future Bit</div>
+      <div class="line">UX/UI Design Short Course (2024 &ndash; 2025)</div>
+    </div>
+    <div class="entry">
+      <div class="org">ETEC Training Center</div>
+      <div class="line">C/C++, OOP &amp; PHP/Laravel Courses (2022 &ndash; 2025)</div>
+    </div>
+
+    <h2>School Projects</h2>
+    <div class="proj">
+      <div class="name">APILens &ndash; API Change Management Platform</div>
+      <div class="meta">UX/UI Design &amp; Frontend&nbsp; |&nbsp; Next.js, Spring Boot, PostgreSQL</div>
+      <ul>
+        <li>Compares API versions and flags breaking changes</li>
+        <li>Uses Spring AI to explain API differences in plain language</li>
+      </ul>
+    </div>
+    <div class="proj">
+      <div class="name">InsightHub &ndash; AI-Powered Learning Platform</div>
+      <div class="meta">UX/UI, Frontend &amp; Deployment&nbsp; |&nbsp; Next.js, Spring Boot, LLMs</div>
+      <ul>
+        <li>AI-generated summaries, flashcards and auto-graded quizzes</li>
+        <li>Bilingual English/Khmer AI tutor for course materials</li>
+      </ul>
+    </div>
+
+    <h2>Achievements</h2>
+    <ul class="plain">
+      <li>Top Team Award (2nd Place) &ndash; KSHRD Advanced Course, 2026</li>
+      <li>Top Team Award (3rd Place) &ndash; KSHRD Basic Course, 2026</li>
+      <li>Top 3 Award &ndash; Coding Challenge 2026 (HRD Community Platform, 36 hours)</li>
+      <li>Volunteer Organizer &ndash; ROBOCON Cambodia, 2024</li>
+    </ul>
+
+    <h2>Reference</h2>
+    <ul class="plain">
+      <li>Mr. Sok Polen &ndash; Student Affairs Manager, KSHRD</li>
+      <li>Full contact details available on request</li>
+    </ul>
+  </main>
+</div>
+</body>
+</html>

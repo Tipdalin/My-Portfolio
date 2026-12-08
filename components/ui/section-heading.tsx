@@ -27,7 +27,7 @@ export function SectionHeading({
       )}
     >
       <Reveal>
-        <span className="inline-flex items-center gap-2 bg-accent px-3 py-1 text-[11px] font-semibold tracking-[0.2em] text-accent-fg uppercase">
+        <span className="inline-flex items-center gap-2 rounded-sm bg-accent px-3 py-1 text-[11px] font-semibold tracking-[0.2em] text-accent-fg uppercase">
           {eyebrow}
         </span>
       </Reveal>
@@ -41,9 +41,13 @@ export function SectionHeading({
       </h2>
       <motion.span
         aria-hidden
-        className={cn("h-1.5 w-24 bg-accent", align === "center" ? "origin-center" : "origin-left")}
+        className={cn(
+          "h-1.5 w-24 rounded-full bg-accent",
+          align === "center" ? "origin-center" : "origin-left",
+        )}
         initial={{ scaleX: 0, opacity: 0 }}
         whileInView={{ scaleX: 1, opacity: 1 }}
+        data-reveal
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
       />

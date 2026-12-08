@@ -1,25 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Kantumruy_Pro, Newsreader, Noto_Sans_KR } from "next/font/google";
+import { Fredoka, Kantumruy_Pro, Noto_Sans_KR } from "next/font/google";
 import { Providers } from "@/components/providers/providers";
 import { AmbientBackground } from "@/components/animations/ambient-background";
-import { CursorTrail } from "@/components/animations/cursor-trail";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
-// Text face: this layout is serif-bodied, like a printed page.
-const newsreader = Newsreader({
-  variable: "--font-newsreader",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-// Poster face: one weight only — never ask for bold, it would be faux-bolded.
-const anton = Anton({
-  variable: "--font-anton",
-  weight: "400",
+// One face for the whole site: Fredoka, a rounded sans. It is variable on
+// both weight and width, so headings and body text are real cuts of the same
+// family rather than one weight faux-bolded.
+const fredoka = Fredoka({
+  variable: "--font-fredoka",
   subsets: ["latin"],
   display: "swap",
 });
@@ -91,10 +84,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-theme="light"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${newsreader.variable} ${anton.variable} ${notoSansKr.variable} ${kantumruyPro.variable} antialiased`}
+      className={`${fredoka.variable} ${notoSansKr.variable} ${kantumruyPro.variable} antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        {/* Motion serialises each scroll-reveal's `initial` state into the HTML
+            as an inline `opacity: 0`, so with JavaScript off every section
+            below the hero renders blank. Inline styles outrank a stylesheet,
+            hence !important. */}
+        <noscript>
+          <style>{`.reveal,[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
       </head>
       <body className="font-sans">
         <Providers>
@@ -105,7 +105,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Skip to content
           </a>
           <AmbientBackground />
-          <CursorTrail />
           <ScrollProgress />
           <Navbar />
           {children}

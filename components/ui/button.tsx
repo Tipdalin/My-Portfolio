@@ -9,9 +9,9 @@ const variantClasses: Record<Variant, string> = {
   ghost: "text-muted hover:text-accent",
 };
 
-// Caps, tracked out, square: a printed label rather than a soft pill.
+// Caps and tracked out, on a softly rounded field.
 const baseClasses =
-  "inline-flex min-h-11 items-center justify-center gap-2 px-6 py-2.5 text-xs font-semibold tracking-[0.12em] uppercase transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-accent cursor-pointer select-none";
+  "inline-flex min-h-11 items-center rounded-lg justify-center gap-2 px-6 py-2.5 text-xs font-semibold tracking-[0.12em] uppercase transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-accent cursor-pointer select-none";
 
 type ButtonProps =
   | ({ href: string } & React.AnchorHTMLAttributes<HTMLAnchorElement> & { variant?: Variant })

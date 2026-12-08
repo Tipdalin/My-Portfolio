@@ -2,8 +2,10 @@ import type { Personal } from "@/types/content";
 
 /**
  * ============================================================
- * PLACEHOLDER CONTENT — edit this file to personalize the site.
- * Every identity string on the website comes from here.
+ * Every identity string on the website comes from here, and it is
+ * kept in step with the resume in /public/resume.pdf — if one
+ * changes, change both, or a recruiter comparing them sees a
+ * discrepancy where there is none.
  * ============================================================
  */
 export const personal: Personal = {
@@ -49,16 +51,20 @@ export const personal: Personal = {
     { en: "Learning Korean", ko: "한국어 공부", km: "ការសិក្សាភាសាកូរ៉េ" },
   ],
   location: {
-    en: "Phnom Penh, Cambodia", // PLACEHOLDER
-    ko: "캄보디아 프놈펜", // PLACEHOLDER
-    km: "ភ្នំពេញ កម្ពុជា", // PLACEHOLDER
+    en: "Takhmao, Kandal, Cambodia",
+    ko: "캄보디아 깐달주 따크마으",
+    km: "តាខ្មៅ ខេត្តកណ្តាល កម្ពុជា",
   },
   email: "dalintip12@gmail.com",
   resumeUrl: "/resume.pdf",
   resumeFileName: "Dalin-Tip-Resume.pdf",
   socials: [
     { label: "GitHub", href: "https://github.com/Tipdalin", icon: "github" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/dalin-tip-656b542b4/", icon: "linkedin" },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/dalin-tip-656b542b4/",
+      icon: "linkedin",
+    },
     { label: "Telegram", href: "https://t.me/Lyn1905", icon: "telegram" },
     { label: "Facebook", href: "https://www.facebook.com/Dalin1905", icon: "facebook" },
     { label: "Instagram", href: "https://www.instagram.com/eundal.lyn/", icon: "instagram" },

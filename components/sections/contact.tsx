@@ -107,7 +107,7 @@ export function Contact() {
           {/* Form */}
           <Reveal delay={0.15}>
             <GlassCard interactive={false} className="p-6 sm:p-8">
-              <div className="mb-6 flex items-start gap-2.5 border border-line-strong border-l-4 border-l-accent p-3.5 text-xs leading-relaxed text-muted">
+              <div className="mb-6 flex items-start gap-2.5 rounded-lg border border-line-strong border-l-4 border-l-accent p-3.5 text-xs leading-relaxed text-muted">
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
                 <p>{t(ui.contact.notConfigured)}</p>
               </div>
@@ -201,7 +201,7 @@ export function Contact() {
 
                 <div aria-live="polite">
                   {mailtoOpened && (
-                    <p className="flex items-start gap-2 border border-line-strong border-l-4 border-l-accent p-3.5 text-sm text-foreground">
+                    <p className="flex items-start gap-2 rounded-lg border border-line-strong border-l-4 border-l-accent p-3.5 text-sm text-foreground">
                       <MailCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden />
                       <span>
                         {t(ui.contact.mailtoOpened)}{" "}

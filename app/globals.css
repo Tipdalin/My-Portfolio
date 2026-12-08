@@ -31,7 +31,6 @@
   /* No bloom in a print palette: this kills the glow shadows and card sheen. */
   --glow: transparent;
   --shadow-glass-val: none;
-  --orb-opacity: 0;
 }
 
 [data-theme="dark"] {
@@ -51,7 +50,6 @@
   --accent-fg: #f6f1e7;
   --glow: transparent;
   --shadow-glass-val: none;
-  --orb-opacity: 0;
 }
 
 /* Expose tokens to Tailwind utilities (bg-background, text-muted, border-line, …). */
@@ -71,32 +69,35 @@
   --color-accent-fg: var(--accent-fg);
 
   /*
-   * Anton is the poster face: one weight, set in caps, very tight. Newsreader
-   * is the text face — this layout is serif-bodied like a printed page, so
-   * --font-sans (what <body> and the font-sans utility resolve to) points at
-   * a serif on purpose. Korean and Khmer follow, as before.
+   * Fredoka sets the whole site — display and text alike. It is a variable
+   * font, so the poster weight below is a real cut. Korean and Khmer carry no
+   * Fredoka glyphs, so they fall through to Noto Sans KR / Kantumruy Pro.
    */
   --font-sans:
-    var(--font-newsreader), var(--font-noto-kr), var(--font-kantumruy), ui-serif, Georgia, serif;
+    var(--font-fredoka), var(--font-noto-kr), var(--font-kantumruy), ui-rounded, ui-sans-serif,
+    system-ui, sans-serif;
   --font-display:
-    var(--font-anton), var(--font-noto-kr), var(--font-kantumruy), ui-sans-serif, system-ui,
-    sans-serif;
+    var(--font-fredoka), var(--font-noto-kr), var(--font-kantumruy), ui-rounded, ui-sans-serif,
+    system-ui, sans-serif;
 
   --shadow-glass: var(--shadow-glass-val);
 
   /*
-   * Nothing is rounded. Overriding the radius scale here flattens every
-   * rounded-sm…rounded-4xl in the codebase from one place; rounded-full is a
-   * hardcoded value in Tailwind v4, so it gets its own override below.
+   * Corners are soft again. The scale is tuned so the utilities already in
+   * the markup land near a fifth of whatever they sit on: rounded-lg is 10px
+   * on a 44px control, rounded-sm 6px on a 26px tag. Containers stop climbing
+   * at rounded-2xl — a literal 20% of a 320px card is a lozenge, not a
+   * rounded rectangle. Inner corners are set per element to the outer radius
+   * minus the padding between them, so concentric frames stay true.
    */
-  --radius-xs: 0px;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --radius-2xl: 0px;
-  --radius-3xl: 0px;
-  --radius-4xl: 0px;
+  --radius-xs: 0.25rem; /* 4px */
+  --radius-sm: 0.375rem; /* 6px */
+  --radius-md: 0.5rem; /* 8px */
+  --radius-lg: 0.625rem; /* 10px */
+  --radius-xl: 0.875rem; /* 14px */
+  --radius-2xl: 1.25rem; /* 20px */
+  --radius-3xl: 1.75rem; /* 28px */
+  --radius-4xl: 2.25rem; /* 36px */
 
   --animate-float: float 7s ease-in-out infinite;
   --animate-float-slow: float 11s ease-in-out infinite;
@@ -109,13 +110,6 @@
     50% {
       transform: translateY(-14px);
     }
-  }
-}
-
-/* The other half of the no-radius rule — see --radius-* above. */
-@layer utilities {
-  .rounded-full {
-    border-radius: 0;
   }
 }
 
@@ -158,10 +152,19 @@ body {
 }
 
 /*
- * Anton carries no Hangul or Khmer, so Korean and Khmer headings fall through
- * to Noto Sans KR / Kantumruy Pro — at regular weight they would read as thin
- * beside a poster face, so give them real weight. Both are variable fonts, so
- * 700 is a real cut, not a synthetic one. Unlayered, so it beats the utility.
+ * Display type is set in Fredoka SemiBold. Anton was a single-weight face, so
+ * every .font-display element in the codebase has its weight utility stripped;
+ * this is where the weight comes from instead.
+ */
+.font-display {
+  font-weight: 600;
+}
+
+/*
+ * Fredoka carries no Hangul or Khmer, so Korean and Khmer headings fall
+ * through to Noto Sans KR / Kantumruy Pro — at 600 those read lighter than
+ * Fredoka does, so give them a full 700. Both are variable, so it is a real
+ * cut, not a synthetic one. More specific than the rule above, so it wins.
  */
 [lang="ko"] .font-display,
 [lang="km"] .font-display {
@@ -230,72 +233,456 @@ body {
 }
 
 /* ---------------------------------------------------------------------------
-   DECORATION SWITCH-OFF
-   The glow-era ambient layer (aurora, orbs, drifting particle dust, the moon,
-   sparkles, shooting stars, seasonal snow/leaves) and the stardust cursor
-   trail read as smudges on cream paper, so they stay off. The Taurus
-   constellation is the exception — a star chart is a print motif, and it is
-   restyled for this palette below. The components and their CSS are left
-   intact; deleting these rules restores the old look.
+   ZODIAC — the Taurus glyph scattered across the page.
+
+   The star chart says Taurus to anyone who already knows the constellation;
+   the glyph says it to everyone else. Seven of them at different sizes, each
+   on one of three motions — a breath, a slow drift, or a long rotation — with
+   its own period and phase, so the field never pulses as a unit.
+
+   One animation per glyph on purpose: two would both be writing transform,
+   and the second would simply win.
 --------------------------------------------------------------------------- */
-.aurora,
-.orb,
-.particle,
-.moon,
-.star-sparkle,
-.shooting-star,
-.snow-layer,
-.cursor-spark {
-  display: none !important;
+.zodiac-glyph {
+  position: absolute;
+  color: var(--accent);
+  /* The resting value. Also what shows when motion is switched off. */
+  opacity: 0.26;
+}
+
+.zodiac-glyph svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.zodiac-breathe {
+  animation-name: zodiac-breathe;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes zodiac-breathe {
+  0%,
+  100% {
+    transform: scale(0.9) rotate(-5deg);
+    opacity: 0.15;
+  }
+  50% {
+    transform: scale(1.06) rotate(5deg);
+    opacity: 0.4;
+  }
+}
+
+.zodiac-drift {
+  animation-name: zodiac-drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes zodiac-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(12px, -16px, 0) rotate(6deg);
+  }
+  50% {
+    transform: translate3d(-8px, -26px, 0) rotate(-5deg);
+  }
+  75% {
+    transform: translate3d(-14px, -10px, 0) rotate(4deg);
+  }
+}
+
+.zodiac-spin {
+  animation-name: zodiac-spin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes zodiac-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ---------------------------------------------------------------------------
-   Ambient background orbs — pre-blurred radial gradients (no filter: blur, so
-   they stay cheap), animated with transform only.
+   ANIMAL PARADE — the background menagerie.
+
+   A panda peeks over the bottom edge, a monkey swings in from the top, a fox
+   trots the length of the page, a bird crosses above it and a rabbit and cat
+   keep the margins. Each one gets its own motion rather than a shared float,
+   because six things bobbing in unison reads as a screensaver.
+
+   Everything is transform-only. Each animal's resting pose is its CSS
+   position, so when prefers-reduced-motion stops the animation the cast is
+   still composed instead of stranded mid-step.
 --------------------------------------------------------------------------- */
-.orb {
+.animal-layer {
+  /* Behind the press marks, so the paper texture reads over the top of the
+     animals rather than the other way round. */
+  z-index: 0;
+}
+
+.animal {
   position: absolute;
+  opacity: 0.72;
+}
+
+.animal svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* SVG children transform about the viewBox, not their own bounding box, so
+   the inline transform-origin values in the component land where they should. */
+.animal-leg,
+.animal-ears,
+.animal-tail,
+.animal-wing,
+.animal-blink {
+  transform-box: view-box;
+}
+
+/* --- Panda: rises and sinks behind the bottom edge, with a sideways lean. -- */
+.animal-peek {
+  animation: panda-peek 11s ease-in-out infinite;
+}
+
+@keyframes panda-peek {
+  0%,
+  100% {
+    transform: translate3d(0, 34%, 0) rotate(-3deg);
+  }
+  35%,
+  65% {
+    transform: translate3d(0, 4%, 0) rotate(2deg);
+  }
+}
+
+/* --- Monkey: swings from the top of its vine. ----------------------------- */
+.animal-swing {
+  transform-origin: 50% 0;
+  animation: monkey-swing 5.5s ease-in-out infinite;
+}
+
+@keyframes monkey-swing {
+  0%,
+  100% {
+    transform: rotate(-9deg);
+  }
+  50% {
+    transform: rotate(9deg);
+  }
+}
+
+/* --- Fox: crosses the page, bobbing, with the legs trotting underneath. ---- */
+.animal-trot {
+  left: 0;
+  animation: fox-trot 38s linear infinite;
+}
+
+@keyframes fox-trot {
+  0% {
+    transform: translate3d(-140%, 0, 0);
+  }
+  100% {
+    transform: translate3d(calc(100vw + 40%), 0, 0);
+  }
+}
+
+.animal-leg {
+  animation: leg-trot 0.5s ease-in-out infinite;
+}
+
+.animal-leg-b {
+  animation-delay: -0.25s;
+}
+
+@keyframes leg-trot {
+  0%,
+  100% {
+    transform: rotate(16deg);
+  }
+  50% {
+    transform: rotate(-16deg);
+  }
+}
+
+/* --- Bird: crosses the other way, on a shallow rise and fall. ------------- */
+.animal-fly {
+  left: 0;
+  animation: bird-fly 29s linear infinite;
+}
+
+@keyframes bird-fly {
+  0% {
+    transform: translate3d(calc(100vw + 30%), 0, 0);
+  }
+  50% {
+    transform: translate3d(50vw, -26px, 0);
+  }
+  100% {
+    transform: translate3d(-130%, 0, 0);
+  }
+}
+
+.animal-wing {
+  animation: wing-flap 0.42s ease-in-out infinite;
+}
+
+@keyframes wing-flap {
+  0%,
+  100% {
+    transform: rotate(-26deg) scaleY(0.6);
+  }
+  50% {
+    transform: rotate(14deg) scaleY(1);
+  }
+}
+
+/* --- Rabbit: hops in place; the ears carry on a beat behind. -------------- */
+.animal-hop {
+  animation: rabbit-hop 2.6s cubic-bezier(0.3, 0, 0.5, 1) infinite;
+}
+
+@keyframes rabbit-hop {
+  0%,
+  55%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+  62% {
+    transform: translate3d(0, 2px, 0) scale(1.08, 0.9);
+  }
+  78% {
+    transform: translate3d(-8px, -22px, 0) scale(0.95, 1.06);
+  }
+  92% {
+    transform: translate3d(-3px, 1px, 0) scale(1.06, 0.94);
+  }
+}
+
+.animal-ears {
+  animation: ear-twitch 2.6s ease-in-out infinite;
+}
+
+@keyframes ear-twitch {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0deg);
+  }
+  80% {
+    transform: rotate(-7deg);
+  }
+  88% {
+    transform: rotate(5deg);
+  }
+}
+
+/* --- Cat: sits still, sways its tail, blinks now and then. ---------------- */
+.animal-sit {
+  animation: cat-breathe 4.5s ease-in-out infinite;
+}
+
+@keyframes cat-breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.015, 0.99);
+  }
+}
+
+.animal-tail {
+  animation: tail-sway 3.4s ease-in-out infinite;
+}
+
+@keyframes tail-sway {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(9deg);
+  }
+}
+
+.animal-blink {
+  animation: cat-blink 6s ease-in-out infinite;
+}
+
+@keyframes cat-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   PRESS ROOM — the animated paper background.
+
+   The glow-era layer above is off, so this is what replaces it: motion built
+   out of print marks rather than light. A halftone dot field and a ledger grid
+   drift under the page, two dashed registration rings turn at opposite speeds,
+   a faint oxblood wash passes over the sheet, and flecks of ink rise through
+   it. Everything animates on transform/opacity only, and every loop is an
+   exact multiple of its own tile, so nothing seams.
+--------------------------------------------------------------------------- */
+
+/* Shared vignette: the marks fade out before the page edges so they never
+   fight the content column. */
+.press-mask {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mask-image: radial-gradient(ellipse 85% 70% at 50% 35%, #000 25%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 35%, #000 25%, transparent 80%);
+}
+
+/* The transform lives on the inner element so it does not drag the mask with
+   it. Both are oversized, so a pan never exposes an edge. */
+.press-drift {
+  position: absolute;
+  inset: -15%;
+}
+
+.halftone {
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1.4px);
+  background-size: 20px 20px;
+  opacity: 0.16;
+  animation: halftone-drift 42s linear infinite;
+}
+
+/* 80px = 4 tiles, so the loop point is invisible. */
+@keyframes halftone-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-80px, -80px, 0);
+  }
+}
+
+.ledger {
+  background-image:
+    linear-gradient(var(--line-strong) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-strong) 1px, transparent 1px);
+  background-size: 72px 72px;
+  opacity: 0.07;
+  animation: ledger-drift 60s linear infinite;
+}
+
+@keyframes ledger-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(72px, -72px, 0);
+  }
+}
+
+/* Registration rings — dashed circles, like the alignment marks on a press
+   sheet. Counter-rotating so the page never feels like it is turning. */
+.press-ring {
+  position: absolute;
+  border: 1px dashed var(--line-strong);
   border-radius: 9999px;
-  opacity: var(--orb-opacity);
-  pointer-events: none;
+  opacity: 0.24;
+  animation: press-spin 120s linear infinite;
 }
 
-.orb-1 {
-  width: 44rem;
-  height: 44rem;
-  top: -14rem;
-  left: -12rem;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.22) 0%, transparent 62%);
-  animation: drift-1 38s ease-in-out infinite alternate;
+/* A second, inner ring turning the other way and at its own speed. A
+   rotating circle is invisible on its own — it is the dashes, and the two
+   rings sliding against each other, that you actually read as motion. */
+.press-ring::after {
+  content: "";
+  position: absolute;
+  inset: 13%;
+  border: 1px dashed var(--accent);
+  border-radius: 9999px;
+  opacity: 0.55;
+  animation: press-spin 74s linear infinite reverse;
 }
 
-/* Neutral soft-light orb — keeps the page from reading as all-red. */
-.orb-2 {
-  width: 38rem;
-  height: 38rem;
-  top: 30%;
-  right: -16rem;
-  background: radial-gradient(circle, rgba(244, 244, 245, 0.06) 0%, transparent 62%);
-  animation: drift-2 46s ease-in-out infinite alternate;
+.press-ring-2 {
+  animation-duration: 95s;
+  animation-direction: reverse;
 }
 
-.orb-3 {
-  width: 34rem;
-  height: 34rem;
-  bottom: -12rem;
-  left: 22%;
-  background: radial-gradient(circle, rgba(240, 171, 252, 0.09) 0%, transparent 62%);
-  animation: drift-3 52s ease-in-out infinite alternate;
+@keyframes press-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-/* Soft indigo-violet counterweight, lower mid-page */
-.orb-4 {
-  width: 30rem;
-  height: 30rem;
-  top: 55%;
-  left: -12rem;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.12) 0%, transparent 62%);
-  animation: drift-2 58s ease-in-out infinite alternate-reverse;
+/* A wash of ink passing over the sheet. Kept faint — on cream paper anything
+   stronger reads as a stain rather than light. */
+.ink-wash {
+  position: absolute;
+  top: -40%;
+  left: -70%;
+  width: 60%;
+  height: 180%;
+  background: linear-gradient(90deg, transparent 0%, var(--accent) 50%, transparent 100%);
+  opacity: 0;
+  animation: ink-wash 34s ease-in-out infinite;
+}
+
+@keyframes ink-wash {
+  0% {
+    transform: rotate(16deg) translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  15%,
+  70% {
+    opacity: 0.05;
+  }
+  100% {
+    transform: rotate(16deg) translate3d(320%, 0, 0);
+    opacity: 0;
+  }
+}
+
+/* Flecks of ink rising off the page — squares, not dots: this is a press, not
+   a night sky. Position, size and timing come from the component. */
+.ink-fleck {
+  position: absolute;
+  background: var(--accent);
+  opacity: 0;
+  animation-name: ink-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes ink-rise {
+  0% {
+    transform: translate3d(0, 30px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.4;
+  }
+  80% {
+    opacity: 0.32;
+  }
+  100% {
+    transform: translate3d(18px, -140px, 0) rotate(190deg);
+    opacity: 0;
+  }
 }
 
 /* ---------------------------------------------------------------------------
@@ -368,89 +755,10 @@ body {
   }
 }
 
-/* Slow-rotating aurora sweep — one huge composited conic gradient. */
-.aurora {
-  position: absolute;
-  top: -55vmax;
-  left: 50%;
-  width: 150vmax;
-  height: 150vmax;
-  margin-left: -75vmax;
-  border-radius: 9999px;
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    rgba(124, 58, 237, 0.07) 55deg,
-    transparent 120deg,
-    rgba(240, 171, 252, 0.045) 195deg,
-    transparent 255deg,
-    rgba(99, 102, 241, 0.06) 310deg,
-    transparent 360deg
-  );
-  animation: aurora-spin 95s linear infinite;
-}
-
-[data-theme="light"] .aurora {
-  opacity: 0.55;
-}
-
-@keyframes aurora-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Shooting stars — thin accent streaks that fly diagonally, then rest. */
-.shooting-star {
-  position: absolute;
-  width: 110px;
-  height: 1.5px;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, var(--accent), transparent);
-  opacity: 0;
-  transform: rotate(-35deg) translateX(0);
-  animation-name: shoot;
-  animation-timing-function: ease-in;
-  animation-iteration-count: infinite;
-}
-
-@keyframes shoot {
-  0% {
-    opacity: 0;
-    transform: rotate(-35deg) translateX(0);
-  }
-  1.5% {
-    opacity: 0.75;
-  }
-  7% {
-    opacity: 0;
-    transform: rotate(-35deg) translateX(-58vmin);
-  }
-  100% {
-    opacity: 0;
-    transform: rotate(-35deg) translateX(-58vmin);
-  }
-}
-
-/* Celestial layer: crescent moon + twinkling star sparkles. */
+/* Celestial layer: the Taurus charts and the twinkling star sparkles. */
 .celestial {
   position: absolute;
   inset: 0;
-}
-
-.moon {
-  animation: moon-float 14s ease-in-out infinite;
-  filter: drop-shadow(0 0 18px rgba(167, 139, 250, 0.35));
-}
-
-@keyframes moon-float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(-8deg);
-  }
-  50% {
-    transform: translateY(-10px) rotate(-3deg);
-  }
 }
 
 /* Taurus constellation: lines draw in once on load (pathLength trick), stars
@@ -568,171 +876,8 @@ body {
     transform: scale(0.7) rotate(0deg);
   }
   50% {
-    opacity: 0.85;
+    opacity: 0.55;
     transform: scale(1) rotate(18deg);
-  }
-}
-
-/* Snowfall: the outer span falls, a middle span sways side to side, and the
-   inner dot/crystal may spin — transform/opacity only. Negative animation
-   delays start every flake mid-fall, so the sky is alive on first paint. */
-.snow-layer {
-  position: absolute;
-  inset: 0;
-  color: rgba(255, 255, 255, 0.92);
-}
-
-[data-theme="light"] .snow-layer {
-  color: rgba(109, 40, 217, 0.5);
-}
-
-.snowflake {
-  position: absolute;
-  top: -8vh;
-  animation: snow-fall var(--fall-duration, 15s) linear infinite;
-  animation-delay: var(--fall-delay, 0s);
-}
-
-.snow-sway {
-  display: block;
-  animation: snow-sway var(--sway-duration, 3.5s) ease-in-out infinite;
-}
-
-.snow-dot {
-  display: block;
-  border-radius: 9999px;
-  background: currentColor;
-  box-shadow: 0 0 6px rgba(167, 139, 250, 0.45);
-  opacity: var(--flake-opacity, 0.8);
-}
-
-.snow-crystal {
-  display: block;
-  opacity: var(--flake-opacity, 0.7);
-  animation: snow-spin var(--spin-duration, 10s) linear infinite;
-  filter: drop-shadow(0 0 5px rgba(167, 139, 250, 0.5));
-}
-
-@keyframes snow-fall {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(var(--drift, 0rem), 116vh, 0);
-  }
-}
-
-@keyframes snow-sway {
-  0%,
-  100% {
-    transform: translateX(-0.4rem);
-  }
-  50% {
-    transform: translateX(0.4rem);
-  }
-}
-
-@keyframes snow-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Stardust cursor trail sparks: positioned and animated from JS (WAAPI),
-   invisible until recycled by a pointer move. */
-.cursor-spark {
-  position: absolute;
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
-.cursor-spark-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 9999px;
-  background: currentColor;
-  box-shadow: 0 0 8px var(--glow);
-}
-
-/* Autumn leaves share the fall/sway machinery; the leaf itself tumbles back
-   and forth instead of spinning like a snow crystal. */
-.leaf {
-  display: block;
-  opacity: var(--flake-opacity, 0.75);
-  animation: leaf-tumble var(--spin-duration, 6s) ease-in-out infinite alternate;
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.18));
-}
-
-[data-theme="light"] .leaf {
-  opacity: calc(var(--flake-opacity, 0.75) * 0.8);
-}
-
-@keyframes leaf-tumble {
-  from {
-    transform: rotate(-45deg);
-  }
-  to {
-    transform: rotate(50deg);
-  }
-}
-
-/* Floating particle dust — opacity/transform only */
-.particle {
-  position: absolute;
-  border-radius: 9999px;
-  background: var(--accent);
-  opacity: 0;
-  animation-name: twinkle;
-  animation-timing-function: ease-in-out;
-  animation-iteration-count: infinite;
-}
-
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 0;
-    transform: translateY(0) scale(0.8);
-  }
-  50% {
-    opacity: 0.5;
-    transform: translateY(-18px) scale(1);
-  }
-}
-
-@keyframes gradient-shift {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-@keyframes drift-1 {
-  to {
-    transform: translate3d(10rem, 7rem, 0) scale(1.12);
-  }
-}
-@keyframes drift-2 {
-  to {
-    transform: translate3d(-8rem, -9rem, 0) scale(1.08);
-  }
-}
-@keyframes drift-3 {
-  to {
-    transform: translate3d(7rem, -6rem, 0) scale(1.15);
-  }
-}
-
-/* Simplify on small screens; disable for reduced motion. */
-@media (max-width: 640px) {
-  .orb {
-    opacity: calc(var(--orb-opacity) * 0.7);
-  }
-  .orb-3,
-  .orb-4 {
-    display: none;
   }
 }
 
@@ -740,10 +885,6 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .orb,
-  .particle,
-  .aurora,
-  .moon,
   .star-sparkle,
   .constellation,
   .constellation-star,
@@ -751,9 +892,6 @@ body {
   .constellation-label,
   .text-gradient {
     animation: none;
-  }
-  .particle {
-    opacity: 0.25;
   }
   .star-sparkle {
     opacity: 0.35;
@@ -768,8 +906,45 @@ body {
   .constellation-label {
     opacity: 0.5;
   }
-  .shooting-star,
-  .snow-layer {
+  /* Press-room layer: the marks stay, the motion stops. */
+  .halftone,
+  .ledger,
+  .press-ring,
+  .press-ring::after,
+  .ink-wash {
+    animation: none;
+  }
+  .ink-wash,
+  .ink-fleck {
+    display: none;
+  }
+
+  /* Zodiac glyphs settle at their resting size and opacity. */
+  .zodiac-breathe,
+  .zodiac-drift,
+  .zodiac-spin {
+    animation: none;
+  }
+
+  /* The menagerie holds its pose. The two that cross the page are dropped
+     rather than frozen — a fox stopped mid-stride at a random point is not a
+     composition. */
+  .animal-peek,
+  .animal-swing,
+  .animal-hop,
+  .animal-sit,
+  .animal-leg,
+  .animal-ears,
+  .animal-tail,
+  .animal-wing,
+  .animal-blink {
+    animation: none;
+  }
+  .animal-peek {
+    transform: translate3d(0, 8%, 0);
+  }
+  .animal-trot,
+  .animal-fly {
     display: none;
   }
 }
